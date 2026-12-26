@@ -1,5 +1,6 @@
 ---
 import "../../styles/global.css";
+import SiteNav from "../../components/SiteNav.astro";
 import ReferenceSectionsEn from "../../components/ReferenceSectionsEn.astro";
 import profileEn from "../../data/profile-en.json";
 ---
@@ -19,34 +20,14 @@ import profileEn from "../../data/profile-en.json";
   <body
     class="m-0 min-w-80 bg-seed-paper font-sans text-lg leading-8 text-seed-ink antialiased"
   >
-    <header
-      class="mx-auto grid min-h-20 max-w-[1240px] grid-cols-[1fr_auto] items-center border-b border-seed-ink/20 px-5 print:hidden md:grid-cols-[1fr_auto_1fr] md:px-7"
-    >
-      <a class="text-2xl font-black tracking-tight no-underline" href="/"
-        >gloomcheng<span class="text-seed-orange">/</span></a
-      >
-      <p class="hidden text-sm font-bold tracking-wider md:block">
-        CURRICULUM VITAE
-      </p>
-      <nav class="flex items-center justify-end gap-5 text-sm font-bold">
-        <a href="/blog">Blog</a>
-        <a href="/">Story</a>
-        <div class="flex items-center rounded border border-seed-ink/30 p-1 text-xs">
-          <a href="/resume" class="px-2 py-0.5 text-seed-ink hover:text-seed-orange transition-colors no-underline">中文</a>
-          <span class="rounded bg-seed-ink px-2 py-0.5 text-seed-paper font-bold">EN</span>
-        </div>
-      </nav>
-    </header>
-
+    <div class="print:hidden"><SiteNav /></div>
     <main class="mx-auto max-w-[1180px] px-5 py-12 print:p-0 md:px-7 md:py-16">
       <div class="mb-8 flex items-center justify-between gap-4 text-sm font-bold print:hidden">
-        <div class="flex items-center gap-2 text-seed-ink/70">
-          <span>Researcher &amp; Builder Profile</span>
-        </div>
+        <p class="lang-switch"><a href="/resume">中文</a><span aria-current="page">English</span></p>
         <div class="flex items-center gap-3">
           <button
             type="button"
-            class="border-2 border-seed-ink bg-seed-paper px-4 py-2 font-sans font-bold transition-transform hover:-translate-y-0.5 cursor-pointer shadow-sm"
+            class="border-2 border-seed-ink bg-seed-paper px-4 py-2 font-sans font-bold transition-transform hover:-translate-y-0.5 cursor-pointer"
             onclick="window.print()">Print / Save PDF</button
           >
         </div>
@@ -61,17 +42,14 @@ import profileEn from "../../data/profile-en.json";
             >
               {profileEn.person.name}
             </h1>
-            <span class="text-lg font-mono text-seed-orange font-bold">
-              (@{profileEn.person.handle})
-            </span>
           </div>
 
-          <p class="text-xl font-bold text-seed-ink">
+          <p class="text-lg font-bold text-seed-ink">
             {profileEn.person.title}　<span class="font-normal text-seed-ink/70">|　{profileEn.person.subtitle}</span>
           </p>
 
           <!-- Third-Person Professional Bio -->
-          <p class="max-w-[880px] text-base leading-7 text-seed-ink/85">
+          <p class="max-w-[760px] text-lg leading-8 text-seed-ink/85">
             {profileEn.person.summary}
           </p>
 
@@ -84,14 +62,14 @@ import profileEn from "../../data/profile-en.json";
                 rel="noopener noreferrer"
                 class="text-seed-teal underline underline-offset-4 hover:text-seed-orange transition-colors"
               >
-                {link.label} ↗
+                {link.label}
               </a>
             ))}
             <a
               href="mailto:gloomcheng@gmail.com"
               class="text-seed-teal underline underline-offset-4 hover:text-seed-orange transition-colors"
             >
-              Email ↗
+              Email
             </a>
           </div>
         </div>
@@ -102,10 +80,10 @@ import profileEn from "../../data/profile-en.json";
     </main>
 
     <footer
-      class="mx-auto flex max-w-[1240px] justify-between px-5 py-7 text-sm print:hidden md:px-7"
+      class="mx-auto flex max-w-[1240px] flex-col justify-between gap-4 md:flex-row px-5 py-7 text-sm print:hidden md:px-7"
     >
       <span>© 2026 Fu-Yuan Cheng (gloomcheng)</span>
-      <nav class="flex gap-5 font-bold">
+      <nav class="flex flex-wrap gap-5 font-bold">
         <a href="/">Story</a>
         <a href="/blog">Blog</a>
         <a href="https://github.com/gloomcheng">GitHub</a>

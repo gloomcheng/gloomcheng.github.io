@@ -1,0 +1,16 @@
+---
+const path = Astro.url.pathname
+const links = [
+  ['/#work', '成果'],
+  ['/#story', '故事'],
+  ['/blog', 'Blog'],
+  ['/resume', '履歷'],
+]
+---
+
+<div class="site-nav">
+  <a class="site-nav-brand" href="/">gloomcheng<span>/</span></a>
+  <nav aria-label="主要導覽">
+    {links.map(([href, label]) => <a class="site-nav-link" href={href} aria-current={!href.includes('#') && path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+  </nav>
+</div>

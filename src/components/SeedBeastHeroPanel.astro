@@ -1,10 +1,22 @@
-<div class="seed-hero-surface" aria-hidden="true"></div>
-<div class="seed-hero-panel" aria-hidden="true">
-  <span class="seed-hero-panel-label">鄭富源／Fu-Yuan Cheng</span>
-  <img
-    src="/assets/brand/seed-beast-c2/complete-rig/seed-beast-c2-rig.svg"
-    alt=""
-    width="883"
-    height="1197"
-  />
-</div>
+---
+const source =
+  '/assets/brand/seed-beast-c2/complete-rig/seed-beast-c2-rig.svg'
+---
+
+<button class="site-hero-beast" type="button" aria-label="戳一下種子獸" data-beast>
+  <svg viewBox="0 0 883 1197" aria-hidden="true" focusable="false">
+    <use href={`${source}#body`} />
+    <use href={`${source}#leaf`} />
+    <ellipse cx="265" cy="674" rx="56" ry="70" fill="#ff650f" />
+    <ellipse cx="635" cy="674" rx="56" ry="70" fill="#ff650f" />
+    <g class="beast-eyes">
+      <use href={`${source}#eye-left`} />
+      <use href={`${source}#eye-right`} />
+    </g>
+    <use href={`${source}#mouth`} />
+  </svg>
+</button>
+
+<script>
+  import '../scripts/beast'
+</script>

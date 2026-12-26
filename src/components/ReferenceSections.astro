@@ -103,7 +103,7 @@ profile.sections.forEach((section) => {
     .filter(({ key }) => keys.includes(key))
     .map((section) => (
       <section
-        class="grid gap-8 border-b border-seed-ink/20 py-12 md:grid-cols-[180px_1fr] md:gap-16 md:py-16 print:block print:break-inside-avoid"
+        class="grid gap-8 border-b border-seed-ink/20 py-12 md:grid-cols-[180px_minmax(0,1fr)] md:gap-16 md:py-16 print:block print:break-inside-avoid"
         id={section.key === "oss" ? "opensource-records" : section.key}
       >
         <h2 class="m-0 font-display text-2xl font-bold md:sticky md:top-8 md:self-start">
@@ -115,12 +115,10 @@ profile.sections.forEach((section) => {
             const code = `${prefixes[section.key] ?? section.key.toUpperCase()}${String(index + 1).padStart(2, "0")}`;
             return (
               <li
-                class="grid grid-cols-[64px_1fr] gap-4 border-b border-seed-ink/20 pb-7 not-last:mb-7 last:border-0 md:grid-cols-[90px_1fr] md:gap-6"
+                class="grid grid-cols-1 gap-1 border-b border-seed-ink/20 pb-7 not-last:mb-7 last:border-0 md:grid-cols-[110px_minmax(0,1fr)] md:gap-6"
                 id={`ref-${code.toLowerCase()}`}
               >
-                <span class="text-sm leading-6 font-extrabold text-seed-orange">
-                  {code}
-                  <br />
+                <span class="text-sm leading-6 font-bold text-seed-ink/75 tabular-nums">
                   {period(item)}
                 </span>
                 <div>
@@ -136,15 +134,15 @@ profile.sections.forEach((section) => {
                     <p class="my-1 text-base leading-7">{line}</p>
                   ))}
                   {item.related && item.related.length > 0 && (
-                    <div class="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs">
+                    <div class="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
                       <span class="font-bold text-seed-ink/60">關聯資料：</span>
                       {item.related.map((refCode) => {
                         const target = itemMap[refCode.toUpperCase()];
-                        const label = target ? `${refCode} ${target.title}` : refCode;
+                        const label = target ? `${target.title}` : refCode;
                         return (
                           <a
                             href={`#ref-${refCode.toLowerCase()}`}
-                            class="inline-flex items-center rounded bg-seed-ink/5 px-2 py-0.5 text-xs font-medium text-seed-ink/85 hover:bg-seed-orange/15 hover:text-seed-orange transition-colors"
+                            class="text-seed-teal underline underline-offset-4 hover:text-seed-ink"
                           >
                             {label}
                           </a>
@@ -156,7 +154,7 @@ profile.sections.forEach((section) => {
                     <p class="mt-2 text-sm font-bold">
                       公開來源　
                       <a class="underline underline-offset-4 hover:text-seed-orange transition-colors" href={url(item)} target="_blank" rel="noopener noreferrer">
-                        查看 ↗
+                        查看
                       </a>
                     </p>
                   )}

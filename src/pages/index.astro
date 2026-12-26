@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import SiteNav from "../components/SiteNav.astro";
 import Footnote from "../components/Footnote.astro";
 import FootnoteList from "../components/FootnoteList.astro";
 import SeedBeastRig from "../components/SeedBeastRig.astro";
@@ -7,11 +8,11 @@ import SeedBeastHeroPanel from "../components/SeedBeastHeroPanel.astro";
 const siteUrl = "https://gloomcheng.github.io/";
 const title = "gloomcheng｜鄭富源";
 const description =
-  "從教科書編輯、文化科技到醫療資訊，鄭富源現在回頭看，才發現自己常被同一類問題吸引。";
+  "鄭富源，軟體架構師，做醫療系統、文化科技與開源工具，把說不清楚的問題做成現場能用的工具。";
 ---
 
 <!doctype html>
-<html lang="zh-Hant-TW" class="overflow-x-hidden">
+<html lang="zh-Hant-TW" class="overflow-x-clip">
   <head
     ><meta charset="utf-8" /><meta
       name="viewport"
@@ -21,111 +22,123 @@ const description =
       content={description}
     /><meta name="author" content="鄭富源" /><meta
       name="theme-color"
-      content="#fff4df"
+      content="#d8eee9"
     /><meta property="og:title" content={title} /><meta
       property="og:description"
       content={description}
     /><meta
       property="og:image"
-      content={`${siteUrl}assets/brand/seed-beast-c2/complete-master/seed-beast-c2-complete.png`}
+      content={`${siteUrl}assets/share.png`}
     /><link rel="icon" type="image/svg+xml" href="/assets/brand/seed-beast-c2/complete-rig/seed-beast-c2-rig.svg" /><link rel="canonical" href={siteUrl} /></head
   >
-  <body class="m-0 min-w-80 overflow-x-hidden bg-seed-paper font-sans text-lg leading-8 text-seed-ink antialiased">
+  <body class="m-0 min-w-80 overflow-x-clip bg-seed-paper font-sans text-lg leading-8 text-seed-ink antialiased">
     <a
       class="fixed -top-20 left-4 z-50 bg-seed-ink px-4 py-3 text-sm font-bold text-white focus:top-4"
       href="#story">跳到正文</a
     >
-    <header
-      class="relative z-20 mx-auto grid min-h-20 max-w-[1240px] grid-cols-[1fr_auto] items-center border-b border-seed-ink/20 px-5 md:grid-cols-[1fr_auto_1fr] md:px-7"
-    >
-      <a class="text-2xl font-black tracking-[-.05em] no-underline" href="#top"
-        >gloomcheng<span class="text-seed-orange">/</span></a
-      ><p class="hidden text-sm font-bold tracking-[.12em] md:block">
-        人物特寫　2026.08
-      </p><nav class="flex justify-end gap-5 text-sm font-bold">
-        <a href="/blog">Blog</a>
-        <a href="/resume">Resume</a>
-      </nav>
-    </header>
     <main id="top">
       <article>
-        <header
-          class="seed-hero-shell relative grid overflow-hidden px-5 py-6 md:min-h-[calc(100dvh-80px)] md:grid-rows-[auto_1fr_auto] md:px-[max(28px,calc((100vw-1240px)/2))] md:py-11"
-        >
-          <div
-            class="relative z-10 flex justify-between text-sm font-bold tracking-[.09em] max-md:block"
-          >
-            <span class="block">FIELD NOTES 01</span>
+        <header class="site-hero">
+          <SiteNav />
+          <h1><span><b>把說不清楚</b><b>的問題</b></span><span><b>做成現場</b><b>能用的工具</b></span></h1>
+          <div class="site-hero-copy">
+            <p>我是鄭富源，軟體架構師，做醫療系統、文化科技與開源工具。</p>
+            <a class="main-button" href="#contact">找我合作</a>
           </div>
-          <div
-            class="relative z-10 w-full self-start pt-[6vh] md:w-[68vw] md:max-w-[790px] md:self-center md:pt-0"
-          >
-            <p class="mb-4 text-sm font-bold tracking-[.11em] text-seed-teal">
-              Founder · Educator · Builder
-            </p><h1
-              class="m-0 font-display text-4xl leading-tight font-bold tracking-tight sm:text-5xl md:text-5xl lg:text-6xl xl:text-7xl"
-            >
-              把說不清楚的問題<br />做成現場能用的工具
-            </h1><p
-              class="mt-8 max-w-[700px] text-lg leading-8 font-bold md:text-xl"
-            >
-              我做過教科書、AR、醫療系統與開源工具。看起來很散，其實我一直在做同一件事：把產業裡說不清楚的問題拆開，做成產品，再送回現場試。
-            </p><p class="mt-6 max-w-[65%] text-xs leading-5 md:max-w-none">
-              自述整理／gloomcheng　資料核對／公開紀錄與本人履歷
-            </p>
-          </div>
-          <SeedBeastHeroPanel /><p
-            class="relative z-10 m-0 flex w-full justify-between border-t border-seed-ink pt-3 text-sm font-bold md:w-[52%]"
-          >
-            往下讀 <span>↓</span>
-          </p>
+          <SeedBeastHeroPanel />
         </header>
+        <section id="work" class="results" aria-labelledby="work-title">
+          <div class="results-lead">
+            <h2 id="work-title">八成健檢預約，<br />不再經過電話</h2>
+            <div>
+              <p>高雄市立大同醫院健康管理中心把預約搬到線上，電話值機由三人減為一人。這套做法後來擴展到小港、岡山、旗津三家醫院。</p>
+              <a href="https://weemed.ai/news/watch-magazine-276-weiren-hospital-digitalization-2026/">閱讀《看雜誌》報導重點</a>
+            </div>
+          </div>
+          <fieldset class="booking" data-booking>
+            <legend class="sr-only">比較大同醫院健檢預約的改變</legend>
+            <div class="booking-switch">
+              <label><input type="radio" name="booking" value="before" />導入前</label>
+              <label><input type="radio" name="booking" value="after" checked />導入後</label>
+            </div>
+            <div class="booking-tiles" aria-hidden="true">
+              {Array.from({ length: 10 }, (_, index) => (
+                <div class:list={["booking-tile", index % 5 !== 3 && "goes-online"]} style={`--i:${index}`}>
+                  <svg class="tile-phone" aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z" /></svg>
+                  <svg class="tile-web" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v15H4zM4 9.5h16M8 3v4M16 3v4M8.5 14.5l2.5 2.5 4.5-4.5" /></svg>
+                </div>
+              ))}
+            </div>
+            <p class="booking-before">預約靠電話，三個人輪流接。</p>
+            <p class="booking-after">約八成由民眾自己上網預約，一個人接電話。</p>
+          </fieldset>
+        </section>
+        <section class="doors" aria-label="其他成果">
+          <article>
+            <h3>入選臺灣 50 優良 SMART 應用程式</h3>
+            <p>Hi-Care 慢性病照護系統採用 SMART on FHIR 醫療資料標準，通過衛生福利部的公開遴選。</p>
+            <a href="https://weemed.ai/zh/news/hi-care-smart-fhir-award-2026/">看 Hi-Care 入選消息</a>
+            <SeedBeastRig pose="idle" class="door-beast" interactive />
+          </article>
+          <article>
+            <h3>護理師的 Excel，不用重打</h3>
+            <p>Intake AI 直接讀取照平常寫法填的總表。六份實際總表逐格核對 1,088 筆資料，9 筆存入錯誤欄位。</p>
+            <a href="https://weemed.ai/platform/intake-ai/">試試 Intake AI</a>
+            <SeedBeastRig pose="idle" class="door-beast" interactive />
+          </article>
+          <article>
+            <h3>文件辨識，留在自己的電腦</h3>
+            <p>IlhaOCR 讀取臺灣的證件與醫療文件，用一般電腦的 CPU 就能執行，不必連上雲端，模型開放下載。</p>
+            <a href="https://huggingface.co/weemed/IlhaOCR">下載 IlhaOCR</a>
+            <SeedBeastRig pose="idle" class="door-beast" interactive />
+          </article>
+        </section>
         <div
           id="story"
           class="relative mx-auto grid max-w-[1240px] grid-cols-1 gap-16 px-5 py-20 md:px-7 md:py-28 lg:grid-cols-[210px_minmax(0,760px)] lg:justify-center lg:gap-24"
         >
           <SeedBeastRig
             pose="reluctant"
-            class="absolute top-[12%] right-4 hidden w-20 opacity-70 xl:block"
+            class="drift absolute top-[12%] right-4 hidden w-20 opacity-70 xl:block"
             interactive
           />
           <SeedBeastRig
             pose="nap"
-            class="absolute top-[38%] left-4 hidden w-24 opacity-60 xl:block"
+            class="drift absolute top-[38%] right-2 hidden w-24 opacity-60 xl:block"
             interactive
           />
           <SeedBeastRig
             pose="slump"
-            class="absolute top-[68%] right-8 hidden w-24 opacity-60 xl:block"
+            class="drift absolute top-[68%] right-8 hidden w-24 opacity-60 xl:block"
             interactive
           />
           <SeedBeastRig
             pose="roll"
-            class="absolute bottom-24 left-12 hidden w-20 opacity-50 xl:block"
+            class="drift absolute bottom-24 right-2 hidden w-20 opacity-50 xl:block"
             interactive
           />
           <aside
             class="sticky top-8 hidden self-start border-t-4 border-seed-ink pt-4 lg:row-span-2 lg:block"
           >
-            <p class="m-0 text-sm font-extrabold tracking-[.1em]">
+            <p class="m-0 text-sm font-extrabold">
               本篇章節
             </p>
             <ol
               class="mt-6 list-none p-0 text-sm leading-7 text-seed-ink/65"
             >
-              <li><a href="#telephone">01　電話為什麼一直響</a></li>
-              <li><a href="#memory">02　不能只靠一個人記得</a></li>
-              <li><a href="#opensource-start">03　不需要很厲害才開始</a></li>
-              <li><a href="#shuidui">04　孩子畫的角色動起來</a></li>
-              <li><a href="#content">05　先讓孩子想碰它</a></li>
-              <li><a href="#opensource">06　做完，順手留下來</a></li>
-              <li><a href="#today">07　信任，是一件一件做出來的</a></li>
+              <li><a href="#telephone">電話為什麼一直響</a></li>
+              <li><a href="#memory">不能只靠一個人記得</a></li>
+              <li><a href="#opensource-start">不需要很厲害才開始</a></li>
+              <li><a href="#shuidui">孩子畫的角色動起來</a></li>
+              <li><a href="#content">先讓孩子想碰它</a></li>
+              <li><a href="#opensource">做完，順手留下來</a></li>
+              <li><a href="#today">信任，是一件一件做出來的</a></li>
             </ol>
           </aside>
           <div class="contents">
             <section id="telephone" class="relative scroll-mt-12 pb-24 md:pb-32 lg:col-start-2">
-              <p class="mb-4 text-sm font-bold tracking-[.11em] text-seed-teal">01　醫療現場</p><h2 class="mb-10 font-display text-4xl leading-tight font-bold tracking-tight md:text-6xl">電話為什麼一直響</h2><p
-                class="mb-6 max-w-[690px] text-xl leading-9 font-bold md:text-2xl"
+              <h2 class="section-title">電話為什麼一直響</h2><p
+                class="mb-6 max-w-[690px] text-lg leading-8 font-bold"
               >
                 2018
                 年，我們開始和高雄市立大同醫院健康管理中心合作。那時候很多健檢預約還是靠電話，光是接電話、確認時間、處理來回修改，就需要三個人輪著做。
@@ -135,14 +148,13 @@ const description =
                 後來，我們把預約流程搬到線上。根據 2026
                 年《看雜誌》的採訪資料，現在大約八成預約由民眾自己完成，電話值機從三個人減為一個人。電話沒有消失，而是留給真的需要人工協助的人。這件事沒有什麼很炫的技術，只是原本每天都很麻煩的事情，終於被好好做完了。<Footnote code="P01" />
               </p><blockquote
-                class="my-12 -mx-5 bg-seed-teal px-5 py-12 text-4xl leading-tight font-extrabold tracking-tight text-white md:-mx-7 md:px-7 md:py-16 md:text-6xl lg:-mx-16 lg:px-16"
+                class="pull-quote"
               >
-                「無聊，但要做到位。」
-              </blockquote><figure class="my-16">
+                <span>「無聊，但要做到位。」</span></blockquote><figure class="flow my-16">
                 <figcaption class="mb-4 text-sm font-bold">
                   改的不是一張表單，而是前後的工作
                 </figcaption><div
-                  class="flex items-center overflow-auto border-y border-seed-ink py-5 [&_span]:font-extrabold [&_i]:relative [&_i]:mx-3 [&_i]:h-px [&_i]:min-w-8 [&_i]:flex-1 [&_i]:bg-seed-orange [&_i]:after:absolute [&_i]:after:top-[-4px] [&_i]:after:right-0 [&_i]:after:border-4 [&_i]:after:border-transparent [&_i]:after:border-l-seed-orange"
+                  class="flex items-center border-y border-seed-ink py-5 [&_span]:font-extrabold [&_i]:relative [&_i]:mx-2 sm:[&_i]:mx-3 [&_i]:h-px [&_i]:min-w-3 [&_i]:flex-1 [&_i]:bg-seed-orange [&_i]:after:absolute [&_i]:after:top-[-4px] [&_i]:after:right-0 [&_i]:after:border-4 [&_i]:after:border-transparent [&_i]:after:border-l-seed-orange"
                 >
                   <span>預約</span><i></i><span>排程</span><i></i><span
                     >報到</span
@@ -152,8 +164,8 @@ const description =
               <p class="mt-12 max-w-[690px] border-t border-seed-ink pt-6 text-lg leading-8 font-bold">我會這麼在意「工作不能只靠一個人撐住」，不是進了醫院才開始。要說清楚這件事，得先回到我的第一份工作。</p>
             </section>
             <section id="memory" class="relative scroll-mt-12 pb-24 md:pb-32 lg:col-start-2">
-              <p class="mb-4 text-sm font-bold tracking-[.11em] text-seed-teal">02　工作的起點</p><h2 class="mb-10 font-display text-4xl leading-tight font-bold tracking-tight md:text-6xl">不能只靠一個人記得</h2><p
-                class="text-xl leading-9 font-bold md:text-2xl"
+              <h2 class="section-title">不能只靠一個人記得</h2><p
+                class="text-lg leading-8 font-bold"
               >
                 我的第一份工作是在旗立資訊擔任責任編輯，編撰國、高中計算機概論教科書。<Footnote code="E14" />
               </p><p class="text-lg leading-8">
@@ -167,8 +179,8 @@ const description =
               </p>
             </section>
             <section id="opensource-start" class="relative scroll-mt-12 pb-24 md:pb-32 lg:col-start-2">
-              <p class="mb-4 text-sm font-bold tracking-[.11em] text-seed-teal">03　走向開源</p><h2 class="mb-10 font-display text-4xl leading-tight font-bold tracking-tight md:text-6xl">不需要很厲害才開始</h2><p
-                class="text-xl leading-9 font-bold md:text-2xl"
+              <h2 class="section-title">不需要很厲害才開始</h2><p
+                class="text-lg leading-8 font-bold"
               >
                 我對開源的認識，其實不是從什麼大道理開始，而是大學打工時的一段狼狽經歷。
               </p><p class="text-lg leading-8">
@@ -180,8 +192,8 @@ const description =
               </p>
             </section>
             <section id="shuidui" class="relative scroll-mt-12 pb-24 md:pb-32 lg:col-start-2">
-              <p class="mb-4 text-sm font-bold tracking-[.11em] text-seed-teal">04　教室裡的實驗</p><h2 class="mb-10 font-display text-4xl leading-tight font-bold tracking-tight md:text-6xl">孩子畫的角色，能不能自己動起來</h2><p
-                class="text-xl leading-9 font-bold md:text-2xl"
+              <h2 class="section-title">孩子畫的角色，<span class="inline-block">能不能自己動起來</span></h2><p
+                class="text-lg leading-8 font-bold"
               >
                 後來我到雲科大進修。在雲科讀書期間，我順道去雲林古坑的水碓國小，當了一、兩個學期的創客社團課老師。
               </p><p class="text-lg leading-8">
@@ -189,10 +201,10 @@ const description =
               </p><p class="text-lg leading-8">
                 那個 App 叫《水碓GET!》。我們在校園裡埋了 iBeacon 發射器，孩子走到不同位置，手機就會跳出他們自己設計的精靈——「喇叭飛葉殺手」「魔音公主」「瘋電馬」——名字都是他們取的。抓到的角色會登錄在圖鑑裡。整個概念來自當時正紅的《Pokémon GO》，但裡面每一個角色都是孩子自己畫的。
               </p>
-              <figure class="my-10 grid gap-3 sm:grid-cols-3">
-                <img class="w-full rounded-lg border border-seed-ink/10" src="/assets/shuidui-app-welcome.png" alt="水碓GET! App 開場畫面，學生手繪" width="1080" height="1920" loading="lazy" />
-                <img class="w-full rounded-lg border border-seed-ink/10" src="/assets/shuidui-app-creatures.png" alt="水碓GET! 怪物圖鑑頁面" width="1080" height="1920" loading="lazy" />
-                <img class="w-full rounded-lg border border-seed-ink/10" src="/assets/shuidui-app-character.png" alt="水碓GET! 精靈角色展示" width="1080" height="1920" loading="lazy" />
+              <figure class="phones">
+                <img src="/assets/shuidui-app-welcome.png" alt="水碓GET! App 開場畫面，學生手繪" width="1080" height="1920" loading="lazy" />
+                <img src="/assets/shuidui-app-creatures.png" alt="水碓GET! 怪物圖鑑頁面" width="1080" height="1920" loading="lazy" />
+                <img src="/assets/shuidui-app-character.png" alt="水碓GET! 精靈角色展示" width="1080" height="1920" loading="lazy" />
               </figure>
               <p class="text-lg leading-8">
                 這短短一兩個學期的實驗，讓我看見一件很觸動的事：孩子不是不想學，是他看不到自己做的東西被誰用了。當他畫的角色真的出現在手機裡、可以被同學抓到，他會追著問「老師我還可以再畫一隻嗎？」
@@ -200,15 +212,15 @@ const description =
             </section>
             <section
               id="content"
-              class="relative mb-24 w-full scroll-mt-12 overflow-hidden bg-seed-mint px-5 py-20 pb-24 before:absolute before:top-0 before:right-0 before:h-5 before:w-1/3 before:bg-seed-orange after:absolute after:right-[-5rem] after:bottom-[-5rem] after:h-40 after:w-40 after:rotate-45 after:bg-seed-orange sm:px-8 md:mb-32 md:py-24 md:pb-28 lg:col-span-2 lg:col-start-1 lg:ml-[calc(50%-50vw)] lg:w-screen lg:px-12"
+              class="relative mb-24 w-full scroll-mt-12 mint-plane px-5 py-28 sm:px-8 md:mb-32 md:py-24 md:pb-28 lg:col-span-2 lg:col-start-1 lg:ml-[calc(50%-50vw)] lg:w-screen lg:px-12"
             >
               <div
                 class="relative z-10 mx-auto grid max-w-[1100px] gap-12 md:grid-cols-[5fr_7fr] md:gap-20"
               >
                 <div>
-              <p class="mb-4 text-sm font-bold tracking-[.11em] text-seed-teal">05　文化科技</p><h2 class="mb-10 font-display text-4xl leading-tight font-bold tracking-tight md:text-6xl">先讓孩子想碰它</h2>
+              <h2 class="section-title">先讓孩子想碰它</h2>
                 </div><div>
-                  <p class="mb-6 max-w-[690px] text-xl leading-9 font-bold md:text-2xl">
+                  <p class="mb-6 max-w-[690px] text-lg leading-8 font-bold">
                     FANSEE
                     是從一個很可惜的畫面開始。小朋友花很多時間畫了一個角色，活動結束後，那張畫通常也就停在紙上。
                   </p><p class="text-lg leading-8">
@@ -221,33 +233,41 @@ const description =
                     我自己其實是 old school
                     派，還是喜歡紙本。我後來比較在意的，不是用了哪一種載體，而是孩子有沒有真的進到故事裡。FANSEE 的幾次轉向也讓我看到另一個限制：只靠一個團隊把內容、工具和導入全部包起來，永遠會追不上現場。方法必須能被留下來，也必須讓別人接得走。
                   </p>
-                </div><SeedBeastRig
-                  pose="hide"
-                  class="absolute -bottom-28 left-0 w-40 opacity-80 lg:-left-24"
-                  interactive
-                />
+                </div>
+              </div>
+              <div class="stage" data-stage>
+                <div class="stage-words">
+                  <h3>畫一個角色，讓它動起來</h3>
+                  <p>用手指或滑鼠畫，畫完按一下就會醒過來。</p>
+                  <fieldset class="stage-inks">
+                    <legend class="sr-only">畫筆顏色</legend>
+                    {[["橘色", "#ff650f"], ["藍綠色", "#006a78"], ["黃色", "#f2b705"], ["粉紅色", "#e8578a"]].map(([name, color], index) => (
+                      <label style={`--ink:${color}`}><input type="radio" name="ink" value={color} checked={index === 0} /><span class="sr-only">{name}</span></label>
+                    ))}
+                  </fieldset>
+                  <button class="main-button" type="button" data-wake disabled>叫醒它</button>
+                  <p class="stage-links"><button type="button" data-example>幫我畫一個</button><button type="button" data-reset>重畫</button></p>
+                </div>
+                <div class="stage-paper">
+                  <canvas width="900" height="520" aria-label="畫圖區"></canvas>
+                  <div class="stage-actor" data-actor aria-hidden="true"></div>
+                  <p data-hint>從這裡開始畫</p>
+                </div>
               </div>
             </section>
             <section id="opensource" class="relative scroll-mt-12 pb-24 md:pb-32 lg:col-start-2">
-              <p class="mb-4 text-sm font-bold tracking-[.11em] text-seed-teal">06　公開工作</p><h2 class="mb-10 font-display text-4xl leading-tight font-bold tracking-tight md:text-6xl">做完，順手留下來</h2><p
-                class="mb-6 max-w-[690px] text-xl leading-9 font-bold md:text-2xl"
+              <h2 class="section-title">做完，順手留下來</h2><p
+                class="mb-6 max-w-[690px] text-lg leading-8 font-bold"
               >
                 我很早就在 Drupal 社群裡做開源。後來又開始做
                 RikaiDev。這些專案沒有服從一套整齊的職涯計畫，大多只是工作上一直遇到、等不到別人做，只好自己先做。
               </p><p class="text-lg leading-8">
-                yomi 就是一個很直接的例子。會做它，是因為我真的不喜歡一直打開 <span
-                  class="font-mono">LINE</span
-                >。原本只想回一則訊息，最後卻在聊天室裡待了半小時。總之，既然這件事一直干擾工作，我就把讀取、搜尋和回覆整理成一個本機工具，讓
-                <span class="font-mono">agent</span> 幫忙處理。
+                yomi 就是一個很直接的例子。會做它，是因為我真的不喜歡一直打開 LINE。原本只想回一則訊息，最後卻在聊天室裡待了半小時。總之，既然這件事一直干擾工作，我就把讀取、搜尋和回覆整理成一個本機工具，讓
+                agent 幫忙處理。
               </p><p class="text-lg leading-8">
-                <span class="font-mono">toki</span>、<span class="font-mono"
-                  >mesen</span
-                > 也差不多。自動時間追蹤不好用，就自己做；網站測試只看程式有沒有錯，卻不知道使用者到底看不看得懂，就做一個從
-                <span class="font-mono">persona</span> 視角找問題的工具。它們有些還在實驗，有些已經放進公開的
-                <span class="font-mono">package registry</span
-                >。至少別人可以直接看程式碼、版本與 <span class="font-mono"
-                  >issue</span
-                >，自己判斷值不值得用。<Footnote code="O01–O08" />
+                toki、mesen 也差不多。自動時間追蹤不好用，就自己做；網站測試只看程式有沒有錯，卻不知道使用者到底看不看得懂，就做一個從
+                persona 視角找問題的工具。它們有些還在實驗，有些已經放進公開的
+                package registry。至少別人可以直接看程式碼、版本與 issue，自己判斷值不值得用。<Footnote code="O01–O08" />
               </p><p class="text-lg leading-8">
                 我自己不覺得把模型或工具放出來，就等於把優勢送人。開放底層的磚塊，給出去的是信任：別人可以先看、先用，再決定要不要把下一步交給你。真正困難的從來不是公開程式碼，而是長時間把東西做好，讓人相信你會繼續負責。
               </p><div
@@ -257,11 +277,10 @@ const description =
                 ><span>React zh-Hant／文件翻譯</span>
               </div>
             </section>
-            <p class="my-16 max-w-[690px] border-l-4 border-seed-orange pl-5 text-xl leading-9 font-bold lg:col-start-2">到了醫療現場，這件事變得更慢。沒有人會因為一張漂亮的簡報，就把每天不能出錯的工作交給你。你只能先把一件事做好，再等對方願不願意把下一件事也交過來。</p>
+            <p class="my-16 max-w-[690px] border-l-4 border-seed-orange pl-5 text-lg leading-8 font-bold lg:col-start-2">到了醫療現場，這件事變得更慢。沒有人會因為一張漂亮的簡報，就把每天不能出錯的工作交給你。你只能先把一件事做好，再等對方願不願意把下一件事也交過來。</p>
             <section id="today" class="relative scroll-mt-12 pb-24 md:pb-32 lg:col-start-2">
-              <p class="mb-4 text-sm font-bold tracking-[.11em] text-seed-teal">07　回到現場</p><h2 class="mb-10 font-display text-4xl leading-tight font-bold tracking-tight md:text-6xl">
-                信任，是一件一件做出來的
-              </h2><p class="mb-6 max-w-[690px] text-xl leading-9 font-bold md:text-2xl">
+              <h2 class="section-title">
+                信任，<span class="inline-block">是一件一件做出來的</span></h2><p class="mb-6 max-w-[690px] text-lg leading-8 font-bold">
                 資訊管理談數位轉型時，早就不只是在談技術。新系統會改變人的工作方法，也會讓使用者承擔學習、出錯和轉換的成本。如果他還不相信這個改變對自己有幫助，抗拒才是最合理的反應。
               </p><p class="text-lg leading-8">
                 2018 年，我們第一次走進大同醫院健康管理中心。當時大家用電話接預約、拿紙本記錄，工作人員忙到一本預約簿翻得快爛掉。院方想要的其實很直接：能不能先把預約這件事做好？所以我們沒有先談一套宏大的轉型計畫，而是把每天能做多少超音波、電腦斷層和腸胃鏡算清楚，讓民眾在預約當下就知道有沒有成功。
@@ -273,54 +292,50 @@ const description =
                 當然，每一次換系統，抗拒還是會重新出現。有時候我們甚至會先做一個比較低階、看起來沒有那麼新穎的版本；如果清潔人員平常只熟悉 LINE，就先把工具放進 LINE，而不是硬逼所有人安裝一個 App。先讓人直覺地用起來，再陪著操作、聽回饋、修正匯錯的資料。使用者先相信系統給的結果，才可能願意推動身邊的人一起使用。
               </p><p class="text-lg leading-8">
                 《看雜誌》採訪時，我把這件事說得很簡單：「數位化過程從來不是一蹴可幾的，長期的陪伴很重要。」陪伴不是在旁邊等，而是每一次都去第一線把問題做完，讓客戶一次次確認：我們真的理解他的痛苦，也真的說到做到。
-              </p><p class="text-xl leading-9 font-bold">
+              </p><p class="text-lg leading-8 font-bold">
                 我後來才懂，我們真正累積的不是一套系統，而是人家願意再把下一件事交給我們的信任。
               </p>
             </section>
           </div>
         </div>
         <FootnoteList codes={["P01", "E14", "E10", "P03", "O01–O08"]} />
-        <section class="w-full bg-seed-ink px-5 py-20 text-seed-paper sm:px-8 md:py-24 lg:px-12 xl:px-[max(48px,calc((100vw-1240px)/2))] xl:py-28">
-          <div class="mx-auto max-w-[1100px]">
-            <p class="mb-4 text-sm font-bold tracking-[.11em] text-seed-orange">08　如果你帶著問題來</p>
-            <h2 class="mb-8 font-display text-4xl leading-tight font-bold tracking-tight md:text-6xl">把事情看清，順著紋理做</h2>
-            <p class="max-w-[760px] text-xl leading-9 font-bold md:text-2xl">做產品與創業這幾年，我慢慢體會到：很多時候事情會卡住，並不是因為技術不夠深，而是我們往往走得太急、想得太多，把事情本來的因果給弄混了。</p>
-            <p class="mt-6 max-w-[760px] text-lg leading-9 text-seed-paper/80">天下難事必作於易。在現場遇到瓶頸時，最管用的往往不是急著堆疊新的工具或名詞，而是願意退後一步，順著現場的紋理把事情看清楚——哪一個環節在空轉、誰在替誰補洞、什麼事情其實根本不需要做。如果你手上的題目也正處在一個看似紛亂、想找人靜下來好好梳理的階段，我很樂意把這些在現場累積的體會拿出來，與你一同對照參照。</p>
-            <div class="mt-12 grid gap-px bg-seed-paper/25 md:grid-cols-3">
-              <div class="bg-seed-ink p-6"><p class="text-sm font-bold text-seed-orange">先做減法</p><p class="mt-3 text-lg leading-8">看清哪些需求只是多餘的執念，先把不該做的事拿掉。</p></div>
-              <div class="bg-seed-ink p-6"><p class="text-sm font-bold text-seed-orange">順應現場</p><p class="mt-3 text-lg leading-8">順著人原有的習慣與資料流向去梳理，不強行套用不合適的框架。</p></div>
-              <div class="bg-seed-ink p-6"><p class="text-sm font-bold text-seed-orange">如實以告</p><p class="mt-3 text-lg leading-8">能用簡單方式解決的就不繞遠路；若是現階段不適合做的，也坦誠相告。</p></div>
+        <section id="contact" class="contact" aria-labelledby="contact-title">
+          <h2 id="contact-title" class="section-title">把事情看清，順著紋理做</h2>
+          <div class="contact-grid">
+            <div class="contact-words">
+              <p class="font-bold">做產品與創業這幾年，我慢慢體會到：很多時候事情會卡住，並不是因為技術不夠深，而是我們往往走得太急、想得太多，把事情本來的因果給弄混了。</p>
+              <p>天下難事必作於易。在現場遇到瓶頸時，最管用的往往不是急著堆疊新的工具或名詞，而是願意退後一步，順著現場的紋理把事情看清楚——哪一個環節在空轉、誰在替誰補洞、什麼事情其實根本不需要做。如果你手上的題目也正處在一個看似紛亂、想找人靜下來好好梳理的階段，我很樂意把這些在現場累積的體會拿出來，與你一同對照參照。</p>
+              <p>在開源社群待久了，最大的收穫不是技術，而是一種習慣：做完了，順手留下來給需要的人。這些年累積的經驗也一樣，放著不如拿出來用。如果你願意把現場的狀況帶過來，我們可以約 90 分鐘，線上（Google Meet）或找個安靜的地方碰面，一起把問題攤開來看。若聊完覺得有收穫，隨緣請杯咖啡就好。</p>
+              <p class="contact-actions">
+                <a class="main-button" href="mailto:gloomcheng@gmail.com">來信聊聊現況</a>
+                <a href="https://buymeacoffee.com/gloomcheng" target="_blank" rel="noopener noreferrer">隨緣請杯咖啡</a>
+              </p>
             </div>
-            <p class="mt-12 text-lg leading-9 text-seed-paper/80">在開源社群待久了，最大的收穫不是技術，而是一種習慣：做完了，順手留下來給需要的人。這些年累積的經驗也一樣，放著不如拿出來用。如果你願意把現場的狀況帶過來，我們可以約 90 分鐘，線上（Google Meet）或找個安靜的地方碰面，一起把問題攤開來看。若聊完覺得有收穫，隨緣請杯咖啡就好。</p>
-            <nav class="mt-6 flex flex-wrap gap-4"><a class="inline-block border-2 border-seed-orange bg-seed-orange px-5 py-3 text-lg font-bold text-seed-ink no-underline transition-transform hover:-translate-y-0.5" href="mailto:gloomcheng@gmail.com">來信聊聊現況／預約交流 ↗</a><a class="inline-block border-2 border-seed-paper px-5 py-3 text-lg font-bold text-seed-paper no-underline transition-transform hover:-translate-y-0.5" href="https://buymeacoffee.com/gloomcheng" target="_blank" rel="noopener noreferrer">隨緣請杯咖啡（Buy Me a Coffee） ↗</a></nav>
+            <div>
+            <h3>可以找我做的事</h3>
+            <dl>
+              <div class="contact-row"><dt>醫療系統</dt><dd>SMART on FHIR 介接、健檢預約流程、社區與職場健康管理。</dd></div>
+              <div class="contact-row"><dt>私有 AI</dt><dd>文件辨識、語音與搜尋模型，裝在你自己的伺服器。</dd></div>
+              <div class="contact-row"><dt>網站平台</dt><dd>系統架構、Drupal，以及接手難以修改的舊系統。</dd></div>
+              <div class="contact-row"><dt>課程與演講</dt><dd>網站開發、AI 應用，以及和 AI 一起寫軟體。</dd></div>
+            </dl>
+            <h3>我的做法</h3>
+            <dl>
+              <div class="contact-row"><dt>先做減法</dt><dd>看清哪些需求只是多餘的執念，先把不該做的事拿掉。</dd></div>
+              <div class="contact-row"><dt>順應現場</dt><dd>順著人原有的習慣與資料流向去梳理，不強行套用不合適的框架。</dd></div>
+              <div class="contact-row"><dt>如實以告</dt><dd>能用簡單方式解決的就不繞遠路；若是現階段不適合做的，也坦誠相告。</dd></div>
+            </dl>
+            </div>
           </div>
         </section>
-        <footer
-          class="grid min-h-[620px] grid-cols-1 items-end gap-[7vw] overflow-hidden bg-seed-orange px-7 pt-14 text-white md:grid-cols-[minmax(260px,38%)_minmax(0,650px)] md:px-[max(28px,calc((100vw-1240px)/2))] md:pt-20"
-        >
-          <img
-            class="order-2 max-h-[350px] w-full object-contain object-bottom md:order-none md:max-h-[600px]"
-            src="/assets/brand/seed-beast-c2/complete-rig/seed-beast-c2-rig.svg"
-            alt="開源種子獸"
-            width="883"
-            height="1197"
-          /><div class="self-center pb-0 md:pb-16">
-            <p class="mb-4 text-sm font-extrabold tracking-[.11em]">
-              人物資料
-            </p><h2
-              class="my-4 text-4xl leading-tight font-black tracking-tight md:text-6xl"
-            >
-              故事讀完了，資料留在這裡
-            </h2><p class="text-lg leading-8">
-              完整經歷、學歷、出版、演講、開源紀錄與製作人
-              credit，均由同一份資料產生。
-            </p><nav class="mt-8 flex flex-wrap gap-4">
-              <a
-                class="border-2 border-white px-4 py-3 font-extrabold no-underline"
-                href="/resume">人物資料與來源</a>
-            </nav>
+        <section class="closing">
+          <SeedBeastRig pose="idle" class="closing-beast" interactive />
+          <div class="closing-copy">
+            <h2 class="section-title">故事讀完了，資料留在這裡</h2>
+            <p>完整經歷、學歷、出版、演講與開源紀錄。</p>
+            <a class="main-button" href="/resume">看完整履歷</a>
           </div>
-        </footer>
+        </section>
       </article>
     </main>
     <footer
@@ -335,3 +350,7 @@ const description =
     </footer>
   </body>
 </html>
+
+<script>
+  import "../scripts/home";
+</script>

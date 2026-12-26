@@ -1,5 +1,6 @@
 ---
 import ArchiveList from '../../components/ArchiveList.astro'
+import SiteNav from '../../components/SiteNav.astro'
 import SeedBeastHeroPanel from '../../components/SeedBeastHeroPanel.astro'
 import BlogLayout from '../../layouts/BlogLayout.astro'
 import {
@@ -15,28 +16,23 @@ const description =
 ---
 
 <BlogLayout title="Blog" description={description} canonicalPath="/blog/">
-  <header class="seed-hero-shell blog-hero">
-    <div class="blog-hero-copy">
-      <p class="blog-kicker">FIELD NOTES 02　／　2011—2023</p>
-      <h1>以前寫下來的，<br />繼續留在這裡</h1>
-      <p class="blog-lede">
-        這裡收錄舊站 tayanswa「Culture is Life」留下的文章。沒有把它們改寫成年輕時就懂得一切的樣子；日期、原始網址與原來的語氣都保留下來。
-      </p>
-      <p class="blog-archive-count"><strong>{posts.length}</strong><span>篇舊站文章</span></p>
+  <header class="site-hero" slot="hero">
+    <SiteNav />
+    <h1><span><b>以前</b><b>寫下來的，</b></span><span><b>繼續</b><b>留在這裡</b></span></h1>
+    <div class="site-hero-copy">
+      <p>這裡收錄舊站 tayanswa「Culture is Life」留下的 {posts.length} 篇文章。沒有把它們改寫成年輕時就懂得一切的樣子；日期、原始網址與原來的語氣都保留下來。</p>
     </div>
     <SeedBeastHeroPanel />
   </header>
 
   <section class="blog-latest" aria-labelledby="latest-title">
     <header>
-      <p>RECENT FROM THE ARCHIVE</p>
       <h2 id="latest-title">最近寫下的八篇</h2>
     </header>
     <ol>
-      {latest.map((post, index) => (
+      {latest.map((post) => (
         <li>
           <a href={blogPath(post.data.legacyPath)}>
-            <span class="blog-latest-number">{String(index + 1).padStart(2, '0')}</span>
             <span class="blog-latest-title">{post.data.title}</span>
             <span class="blog-latest-meta">
               {formatBlogDate(post.data.publishedAt)}
@@ -49,7 +45,6 @@ const description =
 
   <section id="archive" class="blog-archive" aria-labelledby="archive-title">
     <header class="blog-archive-intro">
-      <p>COMPLETE ARCHIVE</p>
       <h2 id="archive-title">全部文章</h2>
       <p>由近到遠排列。年月是這份舊站最誠實、也最簡單的索引。</p>
     </header>

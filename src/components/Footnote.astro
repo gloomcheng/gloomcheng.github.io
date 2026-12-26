@@ -1,5 +1,5 @@
 ---
-import { footnotes, type FootnoteCode } from '../data/footnotes'
+import { footnoteNumber, footnotes, type FootnoteCode } from '../data/footnotes'
 
 interface Props {
   code: FootnoteCode
@@ -13,6 +13,6 @@ const note = footnotes[code]
   <a
     id={`ref-${code}`}
     href={`#footnote-${code}`}
-    aria-label={`查看註解 ${code}：${note.title}`}
-  >{code}</a>
+    aria-label={`查看註解 ${footnoteNumber(code)}：${note.title}`}
+  >{footnoteNumber(code)}</a>
 </sup>
