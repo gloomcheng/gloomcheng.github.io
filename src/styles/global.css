@@ -216,6 +216,11 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
+.sprite.is-running {
+  position: fixed;
+  pointer-events: none;
+}
+
 .sprite.is-home {
   opacity: 0;
   pointer-events: none;

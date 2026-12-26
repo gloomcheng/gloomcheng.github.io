@@ -1,6 +1,7 @@
 /*
  * A small seed beast that lives on the page. It stands on headings, walks along
  * them, jumps to the next one as the reader scrolls and naps when left alone.
+ * On phones it runs down or up the side with the finger, then hops on again.
  * It grows on the props in the three doors and goes to the one being pointed at.
  * Positions are page coordinates, so it scrolls together with the text.
  */
@@ -42,6 +43,9 @@ if (sprite && drawing && hero && toggle) {
   let busy = false
   let lifted = 0
   let wanted: HTMLElement | undefined
+  let running = false
+  let heading = 1
+  let track = 0
   let actions = 0
   let timer = 0
   let frame = 0
@@ -92,7 +96,7 @@ if (sprite && drawing && hero && toggle) {
     return {
       left,
       right: left,
-      y: window.scrollY + window.innerHeight * 0.8,
+      y: window.scrollY + window.innerHeight * (heading > 0 ? 0.8 : 0.35),
       width: small(),
       edge: true,
     }
@@ -143,7 +147,53 @@ if (sprite && drawing && hero && toggle) {
     follow()
   }
 
+  /**
+   * Phones: run along the side in the direction of the scroll. The sprite is
+   * fixed to the window meanwhile, so it does not shake against the page.
+   */
+  const run = () => {
+    if (running) return
+    running = true
+    cancelAnimationFrame(frame)
+    clearTimeout(timer)
+    busy = true
+    play(undefined)
+    perch = undefined
+    edge = undefined
+    x -= window.scrollX
+    y -= lifted + window.scrollY
+    track = y
+    sprite.classList.remove('is-asleep')
+    sprite.classList.add('is-running')
+    let before = performance.now()
+    const step = (now: number) => {
+      const seconds = Math.min(0.05, Math.max(0, (now - before) / 1000))
+      before = now
+      const room = document.documentElement.clientWidth
+      const near = 1 - Math.exp(-seconds * 9)
+      width += (small() - width) * near
+      x += (room - width * 0.72 - x) * near
+      y += (track - y) * near
+      facing = -1
+      const beat = Math.abs(Math.sin(now / 85))
+      draw(beat * width * 0.22, 0.1 - beat * 0.18, heading * -12)
+      frame = requestAnimationFrame(step)
+    }
+    frame = requestAnimationFrame(step)
+  }
+  const stopRunning = () => {
+    if (!running) return
+    running = false
+    busy = false
+    cancelAnimationFrame(frame)
+    x += window.scrollX
+    y += window.scrollY - lifted
+    sprite.classList.remove('is-running')
+    draw()
+  }
+
   const leap = (next: HTMLElement | undefined, spin = false) => {
+    stopRunning()
     sprite.classList.remove('is-asleep')
     clearTimeout(timer)
     y -= lifted
@@ -279,10 +329,40 @@ if (sprite && drawing && hero && toggle) {
   }
 
   let waiting = 0
+  let resting = 0
+  let lastTop = window.scrollY
+  let travelled = 0
   window.addEventListener(
     'scroll',
     () => {
       actions = 0
+      const moved = window.scrollY - lastTop
+      lastTop = window.scrollY
+      if (on && out && window.innerWidth < 768) {
+        travelled = travelled * moved < 0 ? moved : travelled + moved
+        if (Math.abs(travelled) > 36) {
+          heading = Math.sign(travelled)
+          run()
+          // Half a window of running for each window of scrolling.
+          track = Math.min(
+            window.innerHeight * 0.86,
+            Math.max(window.innerHeight * 0.2, track + moved * 0.5),
+          )
+        }
+        clearTimeout(resting)
+        resting = window.setTimeout(() => {
+          travelled = 0
+          if (!running) return follow()
+          stopRunning()
+          if (window.scrollY <= hero.offsetHeight * 0.35) return follow()
+          const options = visible()
+          options.sort(
+            (a, b) => Math.abs(spotOn(a).y - y) - Math.abs(spotOn(b).y - y),
+          )
+          leap(options[0])
+        }, 170)
+        return
+      }
       if (waiting) return
       waiting = window.setTimeout(() => {
         waiting = 0
@@ -333,6 +413,7 @@ if (sprite && drawing && hero && toggle) {
     } else {
       cancelAnimationFrame(frame)
       clearTimeout(timer)
+      stopRunning()
       busy = false
       out = false
       sprite.hidden = true
