@@ -3,7 +3,7 @@
  * along them, jumps to the next one as the reader scrolls and naps when left
  * alone. It gets about by bouncing, and rolls when the way is long. Pointing at
  * one of the three doors makes it hop down, roll there along the ground and jump
- * up on the prop. On phones it rolls down or up the side with the finger. With reduced motion it only sits still on the heading being read.
+ * up on the prop. While the page scrolls it rolls down or up along the side. With reduced motion it only sits still on the heading being read.
  * Positions are page coordinates, so it scrolls together with the text.
  */
 import type { Beast3D } from './beast3d'
@@ -66,13 +66,32 @@ if (sprite && figure && hero && toggle) {
     figure.style.transform = turn ? `rotate(${turn}deg)` : ''
   }
   let turned = 0
-  const roll = (angle: number) => {
+  let righting = 0
+  const show = (angle: number) => {
     turned = angle
     if (body) body.roll(angle)
     else figure.style.rotate = `${angle}rad`
   }
-  /** Come to rest the right way up. */
-  const upright = () => roll(0)
+  const roll = (angle: number) => {
+    cancelAnimationFrame(righting)
+    show(angle)
+  }
+  /** What is left of a turn, the shorter way round. */
+  const askew = () => turned - Math.round(turned / (2 * Math.PI)) * 2 * Math.PI
+  /** Swing back the right way up; a new roll takes over from where it is. */
+  const upright = () => {
+    cancelAnimationFrame(righting)
+    const from = askew()
+    const start = performance.now()
+    const swing = (now: number) => {
+      const t = Math.min(1, Math.max(0, (now - start) / 220))
+      show(from * (1 - t) ** 2)
+      if (t < 1) righting = requestAnimationFrame(swing)
+    }
+    swing(start)
+  }
+  /** How far the finger has taken it, without the limits of the window. */
+  let travel = 0
 
   /** While the prop is still below the window, stand on the window's edge. */
   const standAt = (prop: HTMLElement, top: number) => {
@@ -113,8 +132,8 @@ if (sprite && figure && hero && toggle) {
   }
   const edgeSpot = (): Spot => {
     const room = document.documentElement.clientWidth
-    // Phones only have the page margin to spare.
-    const left = room - (room < 768 ? 16 : small() * 0.55)
+    // Phones only have the page margin to spare; elsewhere all of it shows.
+    const left = room - (room < 768 ? 16 : small() * 1.15)
     return {
       left,
       right: left,
@@ -177,7 +196,7 @@ if (sprite && figure && hero && toggle) {
   }
 
   /**
-   * Phones: run along the side in the direction of the scroll. The sprite is
+   * While scrolling: roll along the side in the direction of the scroll. The sprite is
    * fixed to the window meanwhile, so it does not shake against the page.
    */
   const run = () => {
@@ -196,7 +215,8 @@ if (sprite && figure && hero && toggle) {
     sprite.classList.add('is-running')
     grounded = false
     let before = performance.now()
-    let last = track
+    let last = travel
+    roll(askew())
     body?.play('roll')
     body?.face(0)
     const step = (now: number) => {
@@ -205,11 +225,13 @@ if (sprite && figure && hero && toggle) {
       const room = document.documentElement.clientWidth
       const near = 1 - Math.exp(-seconds * 9)
       width += (small() - width) * near
-      x += (room - width * 0.72 - x) * near
+      // Phones have no margin to spare, so it leans out of the window there.
+      const inset = window.innerWidth < 768 ? 0.72 : 1.15
+      x += (room - width * inset - x) * near
       y += (track - y) * near
       // Turns by as much as it has travelled, like a ball on the side wall.
-      roll(turned - ((track - last) * UNITS) / (width * RADIUS))
-      last = track
+      roll(turned - ((travel - last) * UNITS) / (width * RADIUS))
+      last = travel
       draw()
       frame = requestAnimationFrame(step)
     }
@@ -289,12 +311,14 @@ if (sprite && figure && hero && toggle) {
       const angle = side * 2 * Math.PI * Math.max(1, Math.round(far / round))
       body?.face(0)
       body?.play('roll')
+      const left = askew()
+      roll(left)
       animate(
         (far / speed) * 1000,
         (t) => {
           const eased = t * t * (3 - 2 * t) * 0.5 + t * 0.5
           x = from + (to - from) * eased
-          roll(angle * eased)
+          roll(left * (1 - eased) + angle * eased)
           draw()
         },
         () => {
@@ -466,11 +490,12 @@ if (sprite && figure && hero && toggle) {
       actions = 0
       const moved = window.scrollY - lastTop
       lastTop = window.scrollY
-      if (on && out && !isCalm() && window.innerWidth < 768) {
+      if (on && out && !isCalm()) {
         travelled = travelled * moved < 0 ? moved : travelled + moved
-        if (Math.abs(travelled) > 36) {
+        if (running || Math.abs(travelled) > 12) {
           heading = Math.sign(travelled)
           run()
+          travel += moved * 0.5
           // Half a window of running for each window of scrolling.
           track = Math.min(
             window.innerHeight * 0.86,

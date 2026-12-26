@@ -21,6 +21,17 @@ const mount = async (button: HTMLElement) => {
     { passive: true },
   )
   button.addEventListener('click', () => beast.play('cheer', { times: 2 }))
+  // Bounces for as long as the page is moving.
+  let resting = 0
+  window.addEventListener(
+    'scroll',
+    () => {
+      beast.play('hop')
+      clearTimeout(resting)
+      resting = window.setTimeout(() => beast.play('idle'), 220)
+    },
+    { passive: true },
+  )
 }
 
 for (const button of document.querySelectorAll<HTMLElement>('[data-beast]')) {
