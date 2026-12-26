@@ -2,7 +2,7 @@
  * Draws the 3D seed beast into a [data-beast3d] element. The model comes from
  * assets/brand-source/seed-beast-3d and is loaded once for the whole page.
  * The element has the shape of the drawing (883 x 1197); the canvas is larger,
- * so a waving leaf or a foot is never cut off.
+ * so a waving or rolling leaf is never cut off.
  */
 import {
   AnimationMixer,
