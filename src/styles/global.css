@@ -204,6 +204,53 @@ a {
   transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* The small one that runs around the page */
+.sprite {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  width: clamp(2.6rem, 4.6vw, 4.25rem);
+  cursor: pointer;
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sprite.is-home {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sprite svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transform-origin: 50% 96%;
+}
+
+.sprite-eyes {
+  transform-origin: 450px 674px;
+  animation: blink 4.2s infinite;
+}
+
+.sprite.is-asleep .sprite-eyes {
+  animation: none;
+  scale: 1 0.1;
+}
+
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    scale: 1 1;
+  }
+
+  97% {
+    scale: 1 0.08;
+  }
+}
+
 /* Results */
 .results {
   --slope: 7vw;
@@ -435,10 +482,6 @@ a {
 .phones img:nth-child(3) {
   margin-top: -1rem;
   rotate: -2deg;
-}
-
-.drift {
-  overflow: visible;
 }
 
 .mint-plane {
@@ -1437,7 +1480,6 @@ a {
 
     .pull-quote span,
     .phones img,
-    .drift,
     .door-beast {
       animation: pass linear both;
       animation-timeline: view();
@@ -1461,11 +1503,6 @@ a {
     .phones img:nth-child(3) {
       --from-y: -1rem;
       --to-y: 1rem;
-    }
-
-    .drift {
-      --from-y: 9rem;
-      --to-y: -9rem;
     }
 
     .door-beast {

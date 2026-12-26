@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import SeedSprite from "../components/SeedSprite.astro";
 import SiteNav from "../components/SiteNav.astro";
 import Footnote from "../components/Footnote.astro";
 import FootnoteList from "../components/FootnoteList.astro";
@@ -97,26 +98,6 @@ const description =
           id="story"
           class="relative mx-auto grid max-w-[1240px] grid-cols-1 gap-16 px-5 py-20 md:px-7 md:py-28 lg:grid-cols-[210px_minmax(0,760px)] lg:justify-center lg:gap-24"
         >
-          <SeedBeastRig
-            pose="reluctant"
-            class="drift absolute top-[12%] right-4 hidden w-20 opacity-70 xl:block"
-            interactive
-          />
-          <SeedBeastRig
-            pose="nap"
-            class="drift absolute top-[38%] right-2 hidden w-24 opacity-60 xl:block"
-            interactive
-          />
-          <SeedBeastRig
-            pose="slump"
-            class="drift absolute top-[68%] right-8 hidden w-24 opacity-60 xl:block"
-            interactive
-          />
-          <SeedBeastRig
-            pose="roll"
-            class="drift absolute bottom-24 right-2 hidden w-20 opacity-50 xl:block"
-            interactive
-          />
           <aside
             class="sticky top-8 hidden self-start border-t-4 border-seed-ink pt-4 lg:row-span-2 lg:block"
           >
@@ -341,13 +322,15 @@ const description =
     <footer
       class="mx-auto flex max-w-[1240px] flex-col justify-between gap-4 px-5 py-7 text-sm md:flex-row md:px-7"
     >
-      <span>© 2026 gloomcheng／鄭富源</span><nav class="flex gap-5 font-bold">
+      <span>© 2026 gloomcheng／鄭富源</span><nav class="flex flex-wrap gap-5 font-bold">
         <a href="/blog">Blog</a><a href="https://github.com/gloomcheng">GitHub</a><a
           href="https://www.linkedin.com/in/gloomcheng/">LinkedIn</a
         ><a href="https://scholar.google.com/citations?user=j3zLzo0AAAAJ"
           >Google Scholar</a>
+        <button class="cursor-pointer font-bold" type="button" data-sprite-toggle hidden>讓種子獸休息</button>
       </nav>
     </footer>
+    <SeedSprite />
   </body>
 </html>
 
