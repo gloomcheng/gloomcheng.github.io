@@ -201,17 +201,33 @@ a {
   text-underline-offset: 0.2em;
 }
 
-.site-hero-beast svg {
+/* The 3D beast: the box has the shape of the drawing, the canvas is larger */
+.beast3d {
+  position: relative;
   display: block;
-  width: auto;
-  height: 100%;
-  overflow: visible;
-  transform-origin: bottom;
+  aspect-ratio: 883 / 1197;
 }
 
-.beast-eyes {
-  transform-origin: 450px 674px;
-  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+.beast3d img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.beast3d.is-3d img {
+  visibility: hidden;
+}
+
+.beast3d canvas {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+
+.site-hero-beast .beast3d,
+.closing-beast .beast3d {
+  height: 100%;
+  margin-inline: auto;
 }
 
 /* The small one that runs around the page */
@@ -236,34 +252,8 @@ a {
   pointer-events: none;
 }
 
-.sprite svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-  transform-origin: 50% 96%;
-}
-
-.sprite-eyes {
-  transform-origin: 450px 674px;
-  animation: blink 4.2s infinite;
-}
-
-.sprite.is-asleep .sprite-eyes {
-  animation: none;
-  scale: 1 0.1;
-}
-
-@keyframes blink {
-  0%,
-  94%,
-  100% {
-    scale: 1 1;
-  }
-
-  97% {
-    scale: 1 0.08;
-  }
+.sprite .beast3d {
+  transform-origin: 50% 60%;
 }
 
 /* Results */
@@ -740,6 +730,10 @@ a {
 .closing .closing-beast {
   width: 100%;
   max-width: 24rem;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
   aspect-ratio: 883 / 860;
   margin-top: -14rem;
   align-self: end;
@@ -1591,12 +1585,7 @@ a {
 }
 
 :root:not([data-motion="on"]) {
-  .booking-tile,
-  .beast-eyes {
+  .booking-tile {
     transition: none;
-  }
-
-  .sprite-eyes {
-    animation: none;
   }
 }

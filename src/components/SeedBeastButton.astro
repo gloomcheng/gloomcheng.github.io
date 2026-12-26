@@ -1,0 +1,13 @@
+---
+import SeedBeast3D from './SeedBeast3D.astro'
+
+const { class: className = 'site-hero-beast' } = Astro.props as { class?: string }
+---
+
+<button class={className} type="button" aria-label="戳一下種子獸" data-beast>
+  <SeedBeast3D />
+</button>
+
+<script>
+  import '../scripts/beast'
+</script>

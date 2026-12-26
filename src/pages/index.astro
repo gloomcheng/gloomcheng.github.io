@@ -5,8 +5,7 @@ import SeedSprite from "../components/SeedSprite.astro";
 import SiteNav from "../components/SiteNav.astro";
 import Footnote from "../components/Footnote.astro";
 import FootnoteList from "../components/FootnoteList.astro";
-import SeedBeastRig from "../components/SeedBeastRig.astro";
-import SeedBeastHeroPanel from "../components/SeedBeastHeroPanel.astro";
+import SeedBeastButton from "../components/SeedBeastButton.astro";
 const siteUrl = "https://gloomcheng.github.io/";
 const title = "gloomcheng｜鄭富源";
 const description =
@@ -48,7 +47,7 @@ const description =
             <a class="main-button" href="#contact">找我合作</a>
             <button class="motion-link" type="button" data-motion-toggle data-only-reduced data-start="讓種子獸跑起來" data-stop="停止動態" hidden></button>
           </div>
-          <SeedBeastHeroPanel />
+          <SeedBeastButton />
         </header>
         <section id="work" class="results" aria-labelledby="work-title">
           <div class="results-lead">
@@ -332,7 +331,7 @@ const description =
           </div>
         </section>
         <section class="closing">
-          <SeedBeastRig pose="idle" class="closing-beast" interactive />
+          <SeedBeastButton class="closing-beast" />
           <div class="closing-copy">
             <h2 class="section-title">故事讀完了，資料留在這裡</h2>
             <p>完整經歷、學歷、出版、演講與開源紀錄。</p>

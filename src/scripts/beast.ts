@@ -1,43 +1,29 @@
-import { isCalm, onMotionChange } from './motion'
+/* The two large beasts: they look at the pointer and cheer when poked. */
+import { isCalm } from './motion'
 
-for (const beast of document.querySelectorAll<HTMLElement>('[data-beast]')) {
-  const eyes = beast.querySelector<SVGGElement>('.beast-eyes')
-  const drawing = beast.querySelector('svg')
-
+const mount = async (button: HTMLElement) => {
+  const host = button.querySelector<HTMLElement>('[data-beast3d]')
+  if (!host) return
+  const { mountBeast } = await import('./beast3d')
+  const beast = await mountBeast(host)
   window.addEventListener(
     'pointermove',
     (event) => {
-      if (isCalm() || !eyes) return
-      const box = beast.getBoundingClientRect()
-      const dx = event.clientX - (box.left + box.width / 2)
-      const dy = event.clientY - (box.top + box.height * 0.56)
-      const reach = Math.min(1, Math.hypot(dx, dy) / 400)
-      const angle = Math.atan2(dy, dx)
-      eyes.style.transform = `translate(${Math.cos(angle) * reach * 26}px, ${Math.sin(angle) * reach * 20}px)`
+      if (isCalm()) return
+      const box = host.getBoundingClientRect()
+      const dx = (event.clientX - box.left - box.width / 2) / window.innerWidth
+      const dy = (event.clientY - box.top - box.height / 2) / window.innerHeight
+      beast.face(
+        Math.max(-1, Math.min(1, dx * 1.6)) * 48,
+        Math.max(-1, Math.min(1, dy * 1.6)) * 9,
+      )
     },
     { passive: true },
   )
+  button.addEventListener('click', () => beast.play('cheer', { times: 2 }))
+}
 
-  const jump = () => {
-    if (isCalm()) {
-      if (eyes) eyes.style.transform = ''
-      return
-    }
-    drawing?.animate(
-      [
-        { transform: 'none' },
-        { transform: 'scale(1.08, .86)', offset: 0.2 },
-        { transform: 'translateY(-13%) scale(.95, 1.06)', offset: 0.5 },
-        { transform: 'scale(1.05, .92)', offset: 0.8 },
-        { transform: 'none' },
-      ],
-      { duration: 620, easing: 'ease-out' },
-    )
-    eyes?.animate(
-      [{ scale: '1 1' }, { scale: '1 .08' }, { scale: '1 1' }],
-      { duration: 240 },
-    )
-  }
-  beast.addEventListener('click', jump)
-  onMotionChange(jump)
+for (const button of document.querySelectorAll<HTMLElement>('[data-beast]')) {
+  // Without WebGL the picture stays.
+  mount(button).catch(() => undefined)
 }

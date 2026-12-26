@@ -1,7 +1,7 @@
 ---
 import ArchiveList from '../../components/ArchiveList.astro'
 import SiteNav from '../../components/SiteNav.astro'
-import SeedBeastHeroPanel from '../../components/SeedBeastHeroPanel.astro'
+import SeedBeastButton from '../../components/SeedBeastButton.astro'
 import BlogLayout from '../../layouts/BlogLayout.astro'
 import {
   blogPath,
@@ -22,7 +22,7 @@ const description =
     <div class="site-hero-copy">
       <p>這裡收錄舊站 tayanswa「Culture is Life」留下的 {posts.length} 篇文章。沒有把它們改寫成年輕時就懂得一切的樣子；日期、原始網址與原來的語氣都保留下來。</p>
     </div>
-    <SeedBeastHeroPanel />
+    <SeedBeastButton />
   </header>
 
   <section class="blog-latest" aria-labelledby="latest-title">

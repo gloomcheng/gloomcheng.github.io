@@ -1,20 +1,9 @@
 ---
-const source =
-  '/assets/brand/seed-beast-c2/complete-rig/seed-beast-c2-rig.svg'
+import SeedBeast3D from './SeedBeast3D.astro'
 ---
 
 <div class="sprite" data-sprite aria-hidden="true" hidden>
-  <svg viewBox="0 0 883 1197" aria-hidden="true" focusable="false">
-    <use href={`${source}#body`} />
-    <use href={`${source}#leaf`} />
-    <ellipse cx="265" cy="674" rx="56" ry="70" fill="#ff650f" />
-    <ellipse cx="635" cy="674" rx="56" ry="70" fill="#ff650f" />
-    <g class="sprite-eyes">
-      <use href={`${source}#eye-left`} />
-      <use href={`${source}#eye-right`} />
-    </g>
-    <use href={`${source}#mouth`} />
-  </svg>
+  <SeedBeast3D />
 </div>
 
 <script>

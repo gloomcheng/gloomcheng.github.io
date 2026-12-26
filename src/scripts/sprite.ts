@@ -1,15 +1,19 @@
 /*
- * A small seed beast that lives on the page. It stands on headings, walks along
- * them, jumps to the next one as the reader scrolls and naps when left alone.
- * On phones it runs down or up the side with the finger, then hops on again.
- * It grows on the props in the three doors and goes to the one being pointed at.
- * With reduced motion it only sits still on the heading being read.
+ * The small seed beast that lives on the page. It stands on headings, walks
+ * along them, jumps to the next one as the reader scrolls and naps when left
+ * alone. It gets about by bouncing, and rolls when the way is long. Pointing at
+ * one of the three doors makes it hop down, roll there along the ground and jump
+ * up on the prop. On phones it rolls down or up the side with the finger. With reduced motion it only sits still on the heading being read.
  * Positions are page coordinates, so it scrolls together with the text.
  */
+import type { Beast3D } from './beast3d'
 import { isCalm, onMotionChange } from './motion'
 
 const PERCHES = '.results-lead h2, .door-prop, .section-title, .stage h3'
-const WALK = 150 // px per second
+const HOP = 0.5 // seconds for one bounce, the length of the clip
+/** Radius of the body in units of the model: the way covered per radian. */
+const RADIUS = 3.9
+const UNITS = 8.83 // width of the beast in units of the model
 const ACTIONS_BEFORE_NAP = 7
 const STORE = 'seed-sprite'
 
@@ -23,11 +27,11 @@ interface Spot {
 }
 
 const sprite = document.querySelector<HTMLElement>('[data-sprite]')
-const drawing = sprite?.querySelector('svg')
+const figure = sprite?.querySelector<HTMLElement>('[data-beast3d]')
 const toggle = document.querySelector<HTMLButtonElement>('[data-sprite-toggle]')
 const hero = document.querySelector<HTMLElement>('.site-hero')
 
-if (sprite && drawing && hero && toggle) {
+if (sprite && figure && hero && toggle) {
   const perches = [...document.querySelectorAll<HTMLElement>(PERCHES)]
   let on = true
   try {
@@ -40,7 +44,8 @@ if (sprite && drawing && hero && toggle) {
   let edge: Spot | undefined
   let x = 0
   let y = 0
-  let facing = 1
+  let body: Beast3D | undefined
+  let grounded = false
   let out = false
   let busy = false
   let lifted = 0
@@ -52,13 +57,28 @@ if (sprite && drawing && hero && toggle) {
   let timer = 0
   let frame = 0
 
-  const small = () => Math.min(68, Math.max(42, window.innerWidth * 0.046))
+  const small = () => Math.min(92, Math.max(54, window.innerWidth * 0.062))
   let width = small()
-  const draw = (lift = 0, squash = 0, turn = 0) => {
+  const draw = (lift = 0, turn = 0) => {
     lifted = lift
     sprite.style.width = `${width}px`
     sprite.style.transform = `translate(${x}px, ${y - sprite.offsetHeight - lift}px)`
-    drawing.style.transform = `rotate(${turn}deg) scale(${facing * (1 + squash)}, ${1 - squash})`
+    figure.style.transform = turn ? `rotate(${turn}deg)` : ''
+  }
+  let turned = 0
+  const roll = (angle: number) => {
+    turned = angle
+    if (body) body.roll(angle)
+    else figure.style.rotate = `${angle}rad`
+  }
+  /** Come to rest the right way up. */
+  const upright = () => roll(0)
+
+  /** While the prop is still below the window, stand on the window's edge. */
+  const standAt = (prop: HTMLElement, top: number) => {
+    const floor = window.innerHeight - 14
+    const door = prop.closest('article')?.getBoundingClientRect().top ?? top
+    return top > floor && floor - door > 430 ? floor : top
   }
 
   /** The first line of a heading, as something to stand on. */
@@ -67,14 +87,14 @@ if (sprite && drawing && hero && toggle) {
     if (stand) {
       const box = el.getBoundingClientRect()
       const top = box.top + Number.parseFloat(getComputedStyle(el).paddingTop)
-      const big = small() * (window.innerWidth < 768 ? 2.1 : 2)
+      const big = Math.min(140, Math.max(92, window.innerWidth * 0.094))
       const from = box.left + box.width * (stand[0] ?? 0)
       const to = box.left + box.width * (stand[1] ?? 1)
       const middle = (from + to - big) / 2
       return {
         left: Math.min(from, middle) + window.scrollX,
         right: Math.max(to - big, middle) + window.scrollX,
-        y: top + window.scrollY,
+        y: standAt(el, top) + window.scrollY,
         width: big,
       }
     }
@@ -135,17 +155,24 @@ if (sprite && drawing && hero && toggle) {
     timer = window.setTimeout(act, ms)
   }
   /** Start the prop under the beast, and stop the others. */
-  const play = (prop: HTMLElement | undefined) => {
+  const playProp = (prop: HTMLElement | undefined) => {
     for (const door of document.querySelectorAll('.doors article')) {
       door.classList.toggle('is-playing', !!prop && door.contains(prop))
     }
   }
   const land = () => {
-    play(perch)
-    animate(180, (t) => draw(0, Math.sin(t * Math.PI) * 0.16), settle)
+    playProp(perch)
+    const onProp = !!perch?.dataset.stand
+    if (onProp) body?.play('cheer', { times: 2 })
+    else body?.play('idle')
+    body?.face(onProp ? 0 : 14)
+    draw(0, edge ? -16 : 0)
+    follow(onProp ? 2100 : undefined)
   }
   const settle = () => {
-    draw(0, 0, edge ? -16 : 0)
+    body?.play('idle')
+    body?.face(14)
+    draw(0, edge ? -16 : 0)
     follow()
   }
 
@@ -159,7 +186,7 @@ if (sprite && drawing && hero && toggle) {
     cancelAnimationFrame(frame)
     clearTimeout(timer)
     busy = true
-    play(undefined)
+    playProp(undefined)
     perch = undefined
     edge = undefined
     x -= window.scrollX
@@ -167,7 +194,11 @@ if (sprite && drawing && hero && toggle) {
     track = y
     sprite.classList.remove('is-asleep')
     sprite.classList.add('is-running')
+    grounded = false
     let before = performance.now()
+    let last = track
+    body?.play('roll')
+    body?.face(0)
     const step = (now: number) => {
       const seconds = Math.min(0.05, Math.max(0, (now - before) / 1000))
       before = now
@@ -176,9 +207,10 @@ if (sprite && drawing && hero && toggle) {
       width += (small() - width) * near
       x += (room - width * 0.72 - x) * near
       y += (track - y) * near
-      facing = -1
-      const beat = Math.abs(Math.sin(now / 85))
-      draw(beat * width * 0.22, 0.1 - beat * 0.18, heading * -12)
+      // Turns by as much as it has travelled, like a ball on the side wall.
+      roll(turned - ((track - last) * UNITS) / (width * RADIUS))
+      last = track
+      draw()
       frame = requestAnimationFrame(step)
     }
     frame = requestAnimationFrame(step)
@@ -187,6 +219,7 @@ if (sprite && drawing && hero && toggle) {
     if (!running) return
     running = false
     busy = false
+    upright()
     cancelAnimationFrame(frame)
     x += window.scrollX
     y += window.scrollY - lifted
@@ -200,6 +233,9 @@ if (sprite && drawing && hero && toggle) {
     clearTimeout(timer)
     stopRunning()
     busy = false
+    grounded = false
+    upright()
+    playProp(undefined)
     perch = next
     edge = next ? undefined : edgeSpot()
     sprite.classList.remove('is-asleep')
@@ -210,84 +246,144 @@ if (sprite && drawing && hero && toggle) {
       width = place.width
       x = place.left + (place.right - place.left) * 0.6
       y = place.y
-      facing = 1
       draw()
       sprite.classList.remove('is-home')
     }, 180)
   }
 
+  interface Goal {
+    x: number
+    y: number
+    width: number
+  }
+  /** One jump: crouch, fly in an arc, land. */
+  const jump = (goal: Goal, done: () => void, spin = false) => {
+    const from = { x, y, width }
+    const gap = Math.hypot(goal.x - x, goal.y - y)
+    const height = 46 + gap * 0.14
+    const side = goal.x < x ? -1 : 1
+    const ms = Math.min(1100, 560 + gap * 0.7)
+    grounded = false
+    body?.face(gap > 40 ? side * 48 : 0)
+    body?.play('jump', { times: 1, speed: 833 / ms })
+    animate(
+      ms,
+      (t) => {
+        const fly = Math.min(1, Math.max(0, (t - 0.16) / 0.72))
+        x = from.x + (goal.x - from.x) * fly
+        y = from.y + (goal.y - from.y) * fly
+        width = from.width + (goal.width - from.width) * fly
+        draw(Math.sin(fly * Math.PI) * height, spin ? fly * 360 * side : 0)
+      },
+      done,
+    )
+  }
+  /** Cover ground: a long way rolling, a short one in bounces. */
+  const runTo = (to: number, speed: number, done: () => void) => {
+    const from = x
+    const far = Math.abs(to - from)
+    const side = to < from ? -1 : 1
+    if (far > width * 2.4) {
+      // Whole turns only, so that it arrives the right way up.
+      const round = (2 * Math.PI * RADIUS * width) / UNITS
+      const angle = side * 2 * Math.PI * Math.max(1, Math.round(far / round))
+      body?.face(0)
+      body?.play('roll')
+      animate(
+        (far / speed) * 1000,
+        (t) => {
+          const eased = t * t * (3 - 2 * t) * 0.5 + t * 0.5
+          x = from + (to - from) * eased
+          roll(angle * eased)
+          draw()
+        },
+        () => {
+          upright()
+          done()
+        },
+      )
+      return
+    }
+    const hops = Math.max(1, Math.round(far / (width * 0.8)))
+    body?.face(side * 40)
+    body?.play('hop', { restart: true })
+    animate(
+      hops * HOP * 1000,
+      (t) => {
+        const round = Math.min(t * hops, hops - 0.001)
+        const air = Math.min(1, Math.max(0, ((round % 1) - 0.18) / 0.64))
+        x = from + ((to - from) * (Math.floor(round) + air)) / hops
+        draw(Math.sin(air * Math.PI) * width * 0.55)
+      },
+      done,
+    )
+  }
+
+  /** Go and stand on something else. */
   const leap = (next: HTMLElement | undefined, spin = false) => {
     if (isCalm()) return sit(next)
     stopRunning()
+    upright()
     sprite.classList.remove('is-asleep')
     clearTimeout(timer)
     y -= lifted
-    play(undefined)
+    lifted = 0
+    playProp(undefined)
     perch = next
     edge = next ? undefined : edgeSpot()
-    const goal = spot()
+    const place = spot()
     const top = window.scrollY - width
     const bottom = window.scrollY + window.innerHeight + width
-    const from = { x, y: Math.min(bottom, Math.max(top, y)), width }
-    const to = {
-      x: goal.left + Math.random() * (goal.right - goal.left),
-      y: goal.y,
+    y = Math.min(bottom, Math.max(top, y))
+    const goal = {
+      x: place.left + Math.random() * (place.right - place.left),
+      y: place.y,
+      width: place.width,
     }
-    const gap = Math.hypot(to.x - from.x, to.y - from.y)
-    const height = 50 + gap * 0.16
-    facing = to.x < from.x ? -1 : 1
-    animate(
-      Math.min(950, 420 + gap * 0.6),
-      (t) => {
-        x = from.x + (to.x - from.x) * t
-        y = from.y + (to.y - from.y) * t
-        width = from.width + (goal.width - from.width) * t
-        draw(
-          Math.sin(t * Math.PI) * height,
-          -Math.sin(t * Math.PI) * 0.1,
-          spin ? t * 360 * facing : Math.sin(t * Math.PI) * 14 * facing,
-        )
-      },
-      land,
-    )
+    const doors = next?.closest('.doors')?.getBoundingClientRect()
+    const side = goal.x < x ? -1 : 1
+    const far = Math.abs(goal.x - x)
+    if (!doors || spin || far < 200) return jump(goal, land, spin)
+
+    // To a prop: down to the ground, run in front of the others, jump up.
+    const ground =
+      Math.min(doors.bottom, window.innerHeight) - 8 + window.scrollY
+    const run = () => {
+      grounded = true
+      const speed = Math.min(620, 340 + far * 0.22)
+      runTo(goal.x - side * 70, speed, () => jump(goal, land))
+    }
+    if (grounded) return run()
+    jump({ x: x + side * 60, y: ground, width: place.width }, run)
   }
   const walk = () => {
     const { left, right } = spot()
-    const from = x
     let to = left + Math.random() * (right - left)
-    if (Math.abs(to - from) < (right - left) * 0.3) {
-      to = from - left > right - from ? left : right
+    if (Math.abs(to - x) < (right - left) * 0.3) {
+      to = x - left > right - x ? left : right
     }
-    const far = Math.abs(to - from)
-    if (far < 12) return hop()
-    facing = to < from ? -1 : 1
-    const steps = Math.max(1, Math.round(far / 34))
+    if (Math.abs(to - x) < 12) return hop()
+    // Along a heading it only bounces.
+    const near = width * 2.4
+    runTo(Math.min(x + near, Math.max(x - near, to)), 0, settle)
+  }
+  const hop = () => {
+    body?.face(0)
+    body?.play('cheer', { times: 2 })
     animate(
-      (far / WALK) * 1000,
-      (t) => {
-        x = from + (to - from) * t
-        const beat = Math.abs(Math.sin(t * steps * Math.PI))
-        draw(beat * width * 0.2, 0.08 - beat * 0.14, facing * 5)
-      },
+      1830,
+      (t) =>
+        draw(body ? 0 : Math.abs(Math.sin(t * 4 * Math.PI)) * width * 0.35),
       settle,
     )
   }
-  const hop = () =>
-    animate(
-      520,
-      (t) => {
-        const beat = Math.abs(Math.sin(t * 2 * Math.PI))
-        draw(beat * width * 0.35, 0.1 - beat * 0.18)
-      },
-      settle,
-    )
 
   function act() {
     if (!on || !out || busy || document.hidden || isCalm()) return
     actions += 1
     if (actions > ACTIONS_BEFORE_NAP) {
       sprite?.classList.add('is-asleep')
-      draw(0, 0.1, 8)
+      body?.play('sleep')
       return
     }
     const others = visible().filter((el) => el !== perch)
@@ -299,7 +395,7 @@ if (sprite && drawing && hero && toggle) {
   }
 
   /** Come out of the big beast, keep up with the reader, or go back home. */
-  function follow() {
+  function follow(rest?: number) {
     if (!on || !hero || !sprite || busy) return
     const bigBeast = hero.querySelector('.site-hero-beast')
     const home = bigBeast?.getBoundingClientRect()
@@ -324,7 +420,14 @@ if (sprite && drawing && hero && toggle) {
     }
     const here = spot().y
     const options = visible()
-    if (wanted && perch === wanted) return plan()
+    if (wanted && perch !== wanted && options.includes(wanted)) {
+      return leap(wanted)
+    }
+    // The prop has come into the window meanwhile: step onto it.
+    if (perch?.dataset.stand && Math.abs(here - y) > 4 && inView(here)) {
+      return leap(perch)
+    }
+    if (wanted && perch === wanted) return plan(rest)
     if (!inView(here) || (edge && options.length > 0)) {
       const middle = window.scrollY + window.innerHeight * 0.45
       options.sort(
@@ -333,7 +436,7 @@ if (sprite && drawing && hero && toggle) {
       leap(options[0])
       return
     }
-    plan()
+    plan(rest)
   }
 
   for (const door of document.querySelectorAll<HTMLElement>('.doors article')) {
@@ -342,7 +445,7 @@ if (sprite && drawing && hero && toggle) {
     const call = () => {
       wanted = prop
       actions = 0
-      if (on && out && perch !== prop) leap(prop)
+      if (on && out && perch !== prop && inView(spotOn(prop).y)) leap(prop)
     }
     const release = () => {
       if (wanted === prop) wanted = undefined
@@ -393,7 +496,7 @@ if (sprite && drawing && hero && toggle) {
         waiting = 0
         if (sprite.classList.contains('is-asleep')) {
           sprite.classList.remove('is-asleep')
-          draw()
+          body?.play('idle')
         }
         follow()
       }, 140)
@@ -407,7 +510,7 @@ if (sprite && drawing && hero && toggle) {
     x = Math.min(right, Math.max(left, x))
     y = top
     width = spot().width
-    draw(0, 0, edge ? -16 : 0)
+    draw(0, edge ? -16 : 0)
   })
   sprite.addEventListener('click', () => {
     if (busy) return
@@ -450,5 +553,12 @@ if (sprite && drawing && hero && toggle) {
     }
   })
   label()
-  document.fonts.ready.then(follow)
+  document.fonts.ready.then(() => follow())
+  // Without WebGL the picture does the walking.
+  import('./beast3d')
+    .then(({ mountBeast }) => mountBeast(figure))
+    .then((beast) => {
+      body = beast
+    })
+    .catch(() => undefined)
 }
