@@ -178,6 +178,13 @@ a {
   margin-top: 1.5rem;
 }
 
+/* The 3D canvas is wider than the beast. Clip it sideways here, at the section:
+   clipping only the page is not honoured by every phone browser. */
+.site-hero,
+.closing {
+  overflow-x: clip;
+}
+
 /* Stands across the edge between the opening and the results */
 .site-hero-beast {
   position: absolute;
@@ -230,9 +237,18 @@ a {
   margin-inline: auto;
 }
 
-/* The small one that runs around the page */
+/* The small one that runs around the page. Its canvas is wider than it is, so it
+   runs inside a page-sized layer that cuts it off at the sides. */
+.sprite-layer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
 .sprite {
   position: absolute;
+  pointer-events: auto;
   z-index: 3;
   top: 0;
   left: 0;
