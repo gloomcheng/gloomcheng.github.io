@@ -50,6 +50,8 @@ if (sprite && figure && hero && toggle) {
   let busy = false
   let lifted = 0
   let wanted: HTMLElement | undefined
+  /** Holding the crayon on the drawing stage. */
+  let sketching = false
   let running = false
   let heading = 1
   let track = 0
@@ -403,7 +405,7 @@ if (sprite && figure && hero && toggle) {
   }
 
   function act() {
-    if (!on || !out || busy || document.hidden || isCalm()) return
+    if (!on || !out || busy || sketching || document.hidden || isCalm()) return
     actions += 1
     if (actions > ACTIONS_BEFORE_NAP) {
       sprite?.classList.add('is-asleep')
@@ -420,7 +422,7 @@ if (sprite && figure && hero && toggle) {
 
   /** Come out of the big beast, keep up with the reader, or go back home. */
   function follow(rest?: number) {
-    if (!on || !hero || !sprite || busy) return
+    if (!on || !hero || !sprite || busy || sketching) return
     const bigBeast = hero.querySelector('.site-hero-beast')
     const home = bigBeast?.getBoundingClientRect()
     const away = window.scrollY > hero.offsetHeight * 0.35
@@ -538,11 +540,44 @@ if (sprite && figure && hero && toggle) {
     draw(0, edge ? -16 : 0)
   })
   sprite.addEventListener('click', () => {
-    if (busy) return
+    if (busy || sketching) return
     actions = 0
     clearTimeout(timer)
     const others = visible().filter((el) => el !== perch)
     leap(others[Math.floor(Math.random() * others.length)] ?? perch, true)
+  })
+  // It stands just right of the crayon tip, and goes where the tip goes.
+  document.addEventListener('seed-draw', (event) => {
+    if (!on || !out || running || isCalm()) return
+    const tip = (event as CustomEvent<{ x: number; y: number }>).detail
+    const to = { x: tip.x + 4, y: tip.y + width * 0.3, width: small() }
+    if (!sketching) {
+      sketching = true
+      clearTimeout(timer)
+      cancelAnimationFrame(frame)
+      upright()
+      playProp(undefined)
+      perch = undefined
+      edge = undefined
+      sprite.classList.remove('is-asleep')
+      jump(to, () => {
+        body?.face(-40)
+        body?.play('hop')
+      })
+    } else if (!busy) {
+      x += (to.x - x) * 0.5
+      y += (to.y - y) * 0.5
+      draw()
+    }
+  })
+  document.addEventListener('seed-draw-end', () => {
+    if (!sketching) return
+    sketching = false
+    body?.face(0)
+    body?.play('cheer', { times: 2 })
+    // Admire the work for a moment before wandering off.
+    clearTimeout(timer)
+    timer = window.setTimeout(() => follow(), 2400)
   })
   onMotionChange(() => {
     actions = 0

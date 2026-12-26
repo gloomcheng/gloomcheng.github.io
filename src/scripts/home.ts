@@ -1,4 +1,5 @@
 import { isCalm } from './motion'
+import { drawSelf } from './self-portrait'
 
 /* Booking demo: show "before" first, then switch once when it comes into view. */
 const booking = document.querySelector<HTMLElement>('[data-booking]')
@@ -33,6 +34,9 @@ if (stage && canvas && pen) {
   const hint = stage.querySelector<HTMLElement>('[data-hint]')
   let last: [number, number] | undefined
   let empty = true
+  /** The beast's own portrait already has its eyes. */
+  let own = false
+  let halt: (() => void) | undefined
 
   const point = (event: PointerEvent): [number, number] => {
     const box = canvas.getBoundingClientRect()
@@ -54,7 +58,13 @@ if (stage && canvas && pen) {
     if (wake) wake.disabled = false
     if (hint) hint.hidden = true
   }
+  const stop = () => {
+    halt?.()
+    halt = undefined
+  }
   const reset = () => {
+    stop()
+    own = false
     pen.clearRect(0, 0, canvas.width, canvas.height)
     empty = true
     canvas.hidden = false
@@ -64,6 +74,7 @@ if (stage && canvas && pen) {
   }
 
   canvas.addEventListener('pointerdown', (event) => {
+    stop()
     canvas.setPointerCapture(event.pointerId)
     prepare()
     last = point(event)
@@ -90,22 +101,12 @@ if (stage && canvas && pen) {
   stage.querySelector('[data-reset]')?.addEventListener('click', reset)
   stage.querySelector('[data-example]')?.addEventListener('click', () => {
     reset()
-    prepare()
-    const cx = canvas.width / 2
-    pen.beginPath()
-    pen.ellipse(cx, 300, 135, 115, 0, 0, Math.PI * 2)
-    pen.fill()
-    pen.beginPath()
-    pen.moveTo(cx - 70, 215)
-    pen.lineTo(cx - 105, 110)
-    pen.moveTo(cx + 70, 215)
-    pen.lineTo(cx + 105, 110)
-    pen.moveTo(cx - 60, 390)
-    pen.lineTo(cx - 60, 440)
-    pen.moveTo(cx + 60, 390)
-    pen.lineTo(cx + 60, 440)
-    pen.stroke()
-    started()
+    own = true
+    if (hint) hint.hidden = true
+    halt = drawSelf(canvas, pen, isCalm(), () => {
+      halt = undefined
+      started()
+    })
   })
 
   wake?.addEventListener('click', () => {
@@ -130,7 +131,7 @@ if (stage && canvas && pen) {
     if (!ink) return
     ink.drawImage(canvas, left, top, w, h, 0, 0, w, h)
     const eye = Math.max(13, Math.min(w, h) * 0.1)
-    for (const side of [-1, 1]) {
+    for (const side of own ? [] : [-1, 1]) {
       const x = w / 2 + side * eye * 1.7
       const y = h * 0.45
       ink.fillStyle = '#fff'
