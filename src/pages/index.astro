@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import MotionSetting from "../components/MotionSetting.astro";
 import SeedSprite from "../components/SeedSprite.astro";
 import SiteNav from "../components/SiteNav.astro";
 import Footnote from "../components/Footnote.astro";
@@ -15,7 +16,7 @@ const description =
 <!doctype html>
 <html lang="zh-Hant-TW" class="overflow-x-clip">
   <head
-    ><meta charset="utf-8" /><meta
+    ><meta charset="utf-8" /><MotionSetting /><meta
       name="viewport"
       content="width=device-width,initial-scale=1"
     /><title>{title}</title><meta
@@ -45,6 +46,7 @@ const description =
           <div class="site-hero-copy">
             <p>我是鄭富源，軟體架構師，做醫療系統、文化科技與開源工具。</p>
             <a class="main-button" href="#contact">找我合作</a>
+            <button class="motion-link" type="button" data-motion-toggle data-only-reduced data-start="讓種子獸跑起來" data-stop="停止動態" hidden></button>
           </div>
           <SeedBeastHeroPanel />
         </header>
@@ -347,6 +349,7 @@ const description =
           href="https://www.linkedin.com/in/gloomcheng/">LinkedIn</a
         ><a href="https://scholar.google.com/citations?user=j3zLzo0AAAAJ"
           >Google Scholar</a>
+        <button class="cursor-pointer font-bold" type="button" data-motion-toggle data-start="開啟動態" data-stop="停止動態"></button>
         <button class="cursor-pointer font-bold" type="button" data-sprite-toggle hidden>讓種子獸休息</button>
       </nav>
     </footer>

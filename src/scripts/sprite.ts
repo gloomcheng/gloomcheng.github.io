@@ -6,6 +6,8 @@
  * With reduced motion it only sits still on the heading being read.
  * Positions are page coordinates, so it scrolls together with the text.
  */
+import { isCalm, onMotionChange } from './motion'
+
 const PERCHES = '.results-lead h2, .door-prop, .section-title, .stage h3'
 const WALK = 150 // px per second
 const ACTIONS_BEFORE_NAP = 7
@@ -24,7 +26,6 @@ const sprite = document.querySelector<HTMLElement>('[data-sprite]')
 const drawing = sprite?.querySelector('svg')
 const toggle = document.querySelector<HTMLButtonElement>('[data-sprite-toggle]')
 const hero = document.querySelector<HTMLElement>('.site-hero')
-const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
 
 if (sprite && drawing && hero && toggle) {
   const perches = [...document.querySelectorAll<HTMLElement>(PERCHES)]
@@ -216,7 +217,7 @@ if (sprite && drawing && hero && toggle) {
   }
 
   const leap = (next: HTMLElement | undefined, spin = false) => {
-    if (calm.matches) return sit(next)
+    if (isCalm()) return sit(next)
     stopRunning()
     sprite.classList.remove('is-asleep')
     clearTimeout(timer)
@@ -282,7 +283,7 @@ if (sprite && drawing && hero && toggle) {
     )
 
   function act() {
-    if (!on || !out || busy || document.hidden || calm.matches) return
+    if (!on || !out || busy || document.hidden || isCalm()) return
     actions += 1
     if (actions > ACTIONS_BEFORE_NAP) {
       sprite?.classList.add('is-asleep')
@@ -362,7 +363,7 @@ if (sprite && drawing && hero && toggle) {
       actions = 0
       const moved = window.scrollY - lastTop
       lastTop = window.scrollY
-      if (on && out && !calm.matches && window.innerWidth < 768) {
+      if (on && out && !isCalm() && window.innerWidth < 768) {
         travelled = travelled * moved < 0 ? moved : travelled + moved
         if (Math.abs(travelled) > 36) {
           heading = Math.sign(travelled)
@@ -415,8 +416,10 @@ if (sprite && drawing && hero && toggle) {
     const others = visible().filter((el) => el !== perch)
     leap(others[Math.floor(Math.random() * others.length)] ?? perch, true)
   })
-  calm.addEventListener('change', () => {
+  onMotionChange(() => {
+    actions = 0
     if (on && out) leap(visible()[0])
+    else follow()
   })
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) follow()

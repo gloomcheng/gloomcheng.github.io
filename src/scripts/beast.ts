@@ -1,4 +1,4 @@
-const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
+import { isCalm, onMotionChange } from './motion'
 
 for (const beast of document.querySelectorAll<HTMLElement>('[data-beast]')) {
   const eyes = beast.querySelector<SVGGElement>('.beast-eyes')
@@ -7,7 +7,7 @@ for (const beast of document.querySelectorAll<HTMLElement>('[data-beast]')) {
   window.addEventListener(
     'pointermove',
     (event) => {
-      if (calm.matches || !eyes) return
+      if (isCalm() || !eyes) return
       const box = beast.getBoundingClientRect()
       const dx = event.clientX - (box.left + box.width / 2)
       const dy = event.clientY - (box.top + box.height * 0.56)
@@ -18,8 +18,11 @@ for (const beast of document.querySelectorAll<HTMLElement>('[data-beast]')) {
     { passive: true },
   )
 
-  beast.addEventListener('click', () => {
-    if (calm.matches) return
+  const jump = () => {
+    if (isCalm()) {
+      if (eyes) eyes.style.transform = ''
+      return
+    }
     drawing?.animate(
       [
         { transform: 'none' },
@@ -34,5 +37,7 @@ for (const beast of document.querySelectorAll<HTMLElement>('[data-beast]')) {
       [{ scale: '1 1' }, { scale: '1 .08' }, { scale: '1 1' }],
       { duration: 240 },
     )
-  })
+  }
+  beast.addEventListener('click', jump)
+  onMotionChange(jump)
 }

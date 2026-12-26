@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css'
+import MotionSetting from '../components/MotionSetting.astro'
 import SiteNav from '../components/SiteNav.astro'
 
 interface Props {
@@ -22,6 +23,7 @@ const pageTitle = title === 'Blog' ? 'Blog｜gloomcheng' : `${title}｜gloomchen
 <html lang="zh-Hant-TW" class="overflow-x-clip">
   <head>
     <meta charset="utf-8" />
+    <MotionSetting />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />

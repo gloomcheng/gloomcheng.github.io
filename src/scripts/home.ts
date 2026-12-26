@@ -1,10 +1,10 @@
-const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
+import { isCalm } from './motion'
 
 /* Booking demo: show "before" first, then switch once when it comes into view. */
 const booking = document.querySelector<HTMLElement>('[data-booking]')
 const before = booking?.querySelector<HTMLInputElement>('[value="before"]')
 const after = booking?.querySelector<HTMLInputElement>('[value="after"]')
-if (booking && before && after && !calm.matches) {
+if (booking && before && after && !isCalm()) {
   let touched = false
   before.checked = true
   booking.addEventListener('change', () => {
@@ -147,7 +147,7 @@ if (stage && canvas && pen) {
     canvas.hidden = true
     actor.replaceChildren(copy)
     if (wake) wake.disabled = true
-    if (calm.matches) return
+    if (isCalm()) return
     const room = (Math.min(left, width - right) / w) * 100
     const step = Math.min(70, room)
     copy.animate(

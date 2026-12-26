@@ -1,0 +1,14 @@
+---
+/* Runs before the first paint: a choice made here wins over the device setting. */
+---
+
+<script is:inline>
+  (() => {
+    let choice = null
+    try {
+      choice = localStorage.getItem('motion')
+    } catch {}
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+    document.documentElement.dataset.motion = choice ?? (calm ? 'off' : 'on')
+  })()
+</script>
