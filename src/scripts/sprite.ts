@@ -1,9 +1,10 @@
 /*
  * A small seed beast that lives on the page. It stands on headings, walks along
  * them, jumps to the next one as the reader scrolls and naps when left alone.
+ * It grows on the props in the three doors and goes to the one being pointed at.
  * Positions are page coordinates, so it scrolls together with the text.
  */
-const PERCHES = '.results-lead h2, .doors h3, .section-title, .stage h3'
+const PERCHES = '.results-lead h2, .door-prop, .section-title, .stage h3'
 const WALK = 150 // px per second
 const ACTIONS_BEFORE_NAP = 7
 const STORE = 'seed-sprite'
@@ -12,6 +13,7 @@ interface Spot {
   left: number
   right: number
   y: number
+  width: number
   /** Leaning in from the side of the window, where there is no heading. */
   edge?: boolean
 }
@@ -38,18 +40,38 @@ if (sprite && drawing && hero && toggle) {
   let facing = 1
   let out = false
   let busy = false
+  let lifted = 0
+  let wanted: HTMLElement | undefined
   let actions = 0
   let timer = 0
   let frame = 0
 
-  const size = () => sprite.offsetWidth
+  const small = () => Math.min(68, Math.max(42, window.innerWidth * 0.046))
+  let width = small()
   const draw = (lift = 0, squash = 0, turn = 0) => {
+    lifted = lift
+    sprite.style.width = `${width}px`
     sprite.style.transform = `translate(${x}px, ${y - sprite.offsetHeight - lift}px)`
     drawing.style.transform = `rotate(${turn}deg) scale(${facing * (1 + squash)}, ${1 - squash})`
   }
 
   /** The first line of a heading, as something to stand on. */
   const spotOn = (el: HTMLElement): Spot => {
+    const stand = el.dataset.stand?.split(' ').map(Number)
+    if (stand) {
+      const box = el.getBoundingClientRect()
+      const top = box.top + Number.parseFloat(getComputedStyle(el).paddingTop)
+      const big = small() * (window.innerWidth < 768 ? 2.1 : 2)
+      const from = box.left + box.width * (stand[0] ?? 0)
+      const to = box.left + box.width * (stand[1] ?? 1)
+      const middle = (from + to - big) / 2
+      return {
+        left: Math.min(from, middle) + window.scrollX,
+        right: Math.max(to - big, middle) + window.scrollX,
+        y: top + window.scrollY,
+        width: big,
+      }
+    }
     const range = document.createRange()
     range.selectNodeContents(el)
     const line = [...range.getClientRects()].find((box) => box.width > 4)
@@ -58,24 +80,26 @@ if (sprite && drawing && hero && toggle) {
     const middle = box.top + box.height / 2
     return {
       left: box.left + window.scrollX,
-      right: Math.max(box.left, box.right - size()) + window.scrollX,
+      right: Math.max(box.left, box.right - small()) + window.scrollX,
       y: middle - em * 0.46 + window.scrollY,
+      width: small(),
     }
   }
   const edgeSpot = (): Spot => {
     const room = document.documentElement.clientWidth
     // Phones only have the page margin to spare.
-    const left = room - (room < 768 ? 16 : size() * 0.55)
+    const left = room - (room < 768 ? 16 : small() * 0.55)
     return {
       left,
       right: left,
       y: window.scrollY + window.innerHeight * 0.8,
+      width: small(),
       edge: true,
     }
   }
   const spot = () => (perch ? spotOn(perch) : (edge ?? edgeSpot()))
   const inView = (top: number) =>
-    top > window.scrollY + size() * 1.5 &&
+    top > window.scrollY + width * 1.5 &&
     top < window.scrollY + window.innerHeight - 12
   const visible = () => perches.filter((el) => inView(spotOn(el).y))
 
@@ -104,8 +128,16 @@ if (sprite && drawing && hero && toggle) {
     clearTimeout(timer)
     timer = window.setTimeout(act, ms)
   }
-  const land = () =>
+  /** Start the prop under the beast, and stop the others. */
+  const play = (prop: HTMLElement | undefined) => {
+    for (const door of document.querySelectorAll('.doors article')) {
+      door.classList.toggle('is-playing', !!prop && door.contains(prop))
+    }
+  }
+  const land = () => {
+    play(perch)
     animate(180, (t) => draw(0, Math.sin(t * Math.PI) * 0.16), settle)
+  }
   const settle = () => {
     draw(0, 0, edge ? -16 : 0)
     follow()
@@ -113,12 +145,15 @@ if (sprite && drawing && hero && toggle) {
 
   const leap = (next: HTMLElement | undefined, spin = false) => {
     sprite.classList.remove('is-asleep')
+    clearTimeout(timer)
+    y -= lifted
+    play(undefined)
     perch = next
     edge = next ? undefined : edgeSpot()
     const goal = spot()
-    const top = window.scrollY - size()
-    const bottom = window.scrollY + window.innerHeight + size()
-    const from = { x, y: Math.min(bottom, Math.max(top, y)) }
+    const top = window.scrollY - width
+    const bottom = window.scrollY + window.innerHeight + width
+    const from = { x, y: Math.min(bottom, Math.max(top, y)), width }
     const to = {
       x: goal.left + Math.random() * (goal.right - goal.left),
       y: goal.y,
@@ -131,6 +166,7 @@ if (sprite && drawing && hero && toggle) {
       (t) => {
         x = from.x + (to.x - from.x) * t
         y = from.y + (to.y - from.y) * t
+        width = from.width + (goal.width - from.width) * t
         draw(
           Math.sin(t * Math.PI) * height,
           -Math.sin(t * Math.PI) * 0.1,
@@ -156,7 +192,7 @@ if (sprite && drawing && hero && toggle) {
       (t) => {
         x = from + (to - from) * t
         const beat = Math.abs(Math.sin(t * steps * Math.PI))
-        draw(beat * size() * 0.2, 0.08 - beat * 0.14, facing * 5)
+        draw(beat * width * 0.2, 0.08 - beat * 0.14, facing * 5)
       },
       settle,
     )
@@ -166,7 +202,7 @@ if (sprite && drawing && hero && toggle) {
       520,
       (t) => {
         const beat = Math.abs(Math.sin(t * 2 * Math.PI))
-        draw(beat * size() * 0.35, 0.1 - beat * 0.18)
+        draw(beat * width * 0.35, 0.1 - beat * 0.18)
       },
       settle,
     )
@@ -181,7 +217,7 @@ if (sprite && drawing && hero && toggle) {
     }
     const others = visible().filter((el) => el !== perch)
     const pick = Math.random()
-    if (others.length > 0 && pick < 0.3) {
+    if (!wanted && others.length > 0 && pick < 0.3) {
       leap(others[Math.floor(Math.random() * others.length)])
     } else if (perch && pick < 0.85) walk()
     else hop()
@@ -213,6 +249,7 @@ if (sprite && drawing && hero && toggle) {
     }
     const here = spot().y
     const options = visible()
+    if (wanted && perch === wanted) return plan()
     if (!inView(here) || (edge && options.length > 0)) {
       const middle = window.scrollY + window.innerHeight * 0.45
       options.sort(
@@ -222,6 +259,23 @@ if (sprite && drawing && hero && toggle) {
       return
     }
     plan()
+  }
+
+  for (const door of document.querySelectorAll<HTMLElement>('.doors article')) {
+    const prop = door.querySelector<HTMLElement>('.door-prop')
+    if (!prop) continue
+    const call = () => {
+      wanted = prop
+      actions = 0
+      if (on && out && perch !== prop) leap(prop)
+    }
+    const release = () => {
+      if (wanted === prop) wanted = undefined
+    }
+    door.addEventListener('pointerenter', call)
+    door.addEventListener('pointerleave', release)
+    door.addEventListener('focusin', call)
+    door.addEventListener('focusout', release)
   }
 
   let waiting = 0
@@ -247,6 +301,7 @@ if (sprite && drawing && hero && toggle) {
     const { left, right, y: top } = spot()
     x = Math.min(right, Math.max(left, x))
     y = top
+    width = spot().width
     draw(0, 0, edge ? -16 : 0)
   })
   sprite.addEventListener('click', () => {

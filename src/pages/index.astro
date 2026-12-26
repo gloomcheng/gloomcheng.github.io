@@ -79,19 +79,39 @@ const description =
             <h3>入選臺灣 50 優良 SMART 應用程式</h3>
             <p>Hi-Care 慢性病照護系統採用 SMART on FHIR 醫療資料標準，通過衛生福利部的公開遴選。</p>
             <a href="https://weemed.ai/zh/news/hi-care-smart-fhir-award-2026/">看 Hi-Care 入選消息</a>
-            <SeedBeastRig pose="idle" class="door-beast" interactive />
+            <svg class="door-prop prop-podium" data-stand="0.36 0.64" viewBox="0 0 320 130" aria-hidden="true" focusable="false">
+              <path d="M0 62h106v68H0zM214 84h106v46H214z" fill="#2b8790" />
+              <path d="M106 0h108v130H106z" fill="#006a78" />
+              <path class="star" d="m160 30 9.4 19 21 3-15.2 14.8 3.6 20.9L160 77.8l-18.8 9.900 3.6-20.9L129.600 52l21-3z" fill="#f2b705" />
+            </svg>
           </article>
           <article>
             <h3>護理師的 Excel，不用重打</h3>
             <p>Intake AI 直接讀取照平常寫法填的總表。六份實際總表逐格核對 1,088 筆資料，9 筆存入錯誤欄位。</p>
             <a href="https://weemed.ai/platform/intake-ai/">試試 Intake AI</a>
-            <SeedBeastRig pose="idle" class="door-beast" interactive />
+            <svg class="door-prop prop-sheet" data-stand="0 1" viewBox="0 0 320 130" aria-hidden="true" focusable="false">
+              <path d="M0 0h320v130H0z" fill="#fff4df" />
+              <path d="M0 0h320v26H0z" fill="#2b8790" />
+              {Array.from({ length: 15 }, (_, i) => (
+                <rect class="cell" style={`--i:${i}`} x={(i % 5) * 64 + 5} y={Math.floor(i / 5) * 34.6 + 31} width="54" height="25" fill={i % 4 === 1 ? "#ff650f" : "#8fd0c8"} />
+              ))}
+              <path d="M64 26v104M128 26v104M192 26v104M256 26v104M0 60.6h320M0 95.2h320" stroke="#101820" stroke-opacity=".3" />
+            </svg>
           </article>
           <article>
             <h3>文件辨識，留在自己的電腦</h3>
             <p>IlhaOCR 讀取臺灣的證件與醫療文件，用一般電腦的 CPU 就能執行，不必連上雲端，模型開放下載。</p>
             <a href="https://huggingface.co/weemed/IlhaOCR">下載 IlhaOCR</a>
-            <SeedBeastRig pose="idle" class="door-beast" interactive />
+            <svg class="door-prop prop-page" data-stand="0.05 0.95" viewBox="0 0 320 130" aria-hidden="true" focusable="false">
+              <path d="M14 0h292v130H14z" fill="#fff" />
+              {[[36, 150], [36, 246], [36, 210], [36, 230]].map(([x, w], i) => (
+                <g style={`--i:${i}`}>
+                  <rect x={x} y={20 + i * 27} width={w} height="11" fill="#101820" fill-opacity=".22" />
+                  <rect class="read" x={x} y={20 + i * 27} width={w} height="11" fill="#006a78" />
+                </g>
+              ))}
+              <path class="scan" d="M4 6h312" stroke="#ff650f" stroke-width="6" />
+            </svg>
           </article>
         </section>
         <div

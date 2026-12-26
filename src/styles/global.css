@@ -420,22 +420,70 @@ a {
   font-weight: 700;
 }
 
-.door-beast {
-  width: min(56%, 14rem);
-  aspect-ratio: 883 / 780;
+/* Each door has its own prop; the one roaming beast comes over to use it */
+.door-prop {
+  width: min(100%, 21rem);
+  height: auto;
   margin-top: auto;
-  padding-top: 2rem;
-  align-self: end;
+  align-self: center;
   box-sizing: content-box;
+  padding-top: 13rem;
   overflow: visible;
 }
 
-.doors article:nth-child(1) .door-beast {
-  rotate: -5deg;
+.star,
+.cell,
+.read,
+.scan {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
-.doors article:nth-child(3) .door-beast {
-  rotate: 6deg;
+.read,
+.cell {
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-playing .star {
+    animation: cheer 900ms cubic-bezier(0.22, 1, 0.36, 1) 2;
+  }
+
+  .is-playing .cell {
+    animation: fill-in 260ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(var(--i) * 90ms);
+  }
+
+  .is-playing .scan {
+    animation: scan 1500ms ease-in-out 2 alternate;
+  }
+
+  .is-playing .read {
+    animation: fill-in 320ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(var(--i) * 330ms + 150ms);
+  }
+}
+
+@keyframes cheer {
+  50% {
+    scale: 1.35;
+  }
+
+  to {
+    rotate: 144deg;
+  }
+}
+
+@keyframes fill-in {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes scan {
+  to {
+    translate: 0 118px;
+  }
 }
 
 /* Story pieces that step outside the column */
@@ -769,8 +817,9 @@ a {
     clip-path: polygon(0 0, 100% 6vw, 100% 100%, 0 100%);
   }
 
-  .door-beast {
-    width: 9rem;
+  .door-prop {
+    width: min(100%, 16rem);
+    padding-top: 9rem;
   }
 
   .phones {
@@ -1479,8 +1528,7 @@ a {
     }
 
     .pull-quote span,
-    .phones img,
-    .door-beast {
+    .phones img {
       animation: pass linear both;
       animation-timeline: view();
     }
@@ -1505,11 +1553,6 @@ a {
       --to-y: 1rem;
     }
 
-    .door-beast {
-      --from-y: 45%;
-      --to-y: 0;
-      animation-range: entry 0% cover 45%;
-    }
 
     .flow i {
       transform-origin: left;
