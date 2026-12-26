@@ -5,7 +5,7 @@
     "tagline": "Bridging Culture, Education, and Healthcare with Software Architecture",
     "title": "Founder & CEO, WeeMed AI · Founder & CEO, FANSEE Co., Ltd.",
     "subtitle": "Ph.D. Candidate, NYUST",
-    "summary": "Fu-Yuan Cheng (gloomcheng) is an entrepreneur, software architect, and educator. He is currently a Ph.D. candidate at the Graduate School of Engineering Science and Technology, National Yunlin University of Science and Technology (NYUST). He serves as Founder & CEO of WeeMed AI, Founder & CEO of FANSEE Co., Ltd., and Founder & CTO of ZhèLâng Co., Ltd. His work focuses on healthcare information standards (SMART on FHIR), augmented reality (AR) interactive education, and the open-source community."
+    "summary": "Fu-Yuan Cheng (gloomcheng) is an entrepreneur, software architect, and educator. He is currently a Ph.D. candidate at the Graduate School of Engineering Science and Technology, National Yunlin University of Science and Technology (NYUST). He serves as Founder & CEO of WeeMed AI, Founder & CEO of FANSEE Co., Ltd., and Founder & CTO of ZhèLâng LLC His work focuses on healthcare information standards (SMART on FHIR), augmented reality (AR) interactive education, and the open-source community."
   },
   "links": [
     {
@@ -56,7 +56,7 @@
         },
         {
           "period": "2013–Pres.",
-          "org": "ZhèLâng Co., Ltd.",
+          "org": "ZhèLâng LLC",
           "role": "Founder & CTO",
           "detail": "Digital production house founded on the open-source ethos of 'all for one, one for all' (ZhèLâng). Engineered custom web platforms, cloud architecture, and enterprise software. Originated the online health management scheduling system with Kaohsiung Municipal Tatung Hospital that laid the technical foundation for subsequent healthcare automation.",
           "related": ["PR01", "P01"]
