@@ -3,6 +3,7 @@
  * them, jumps to the next one as the reader scrolls and naps when left alone.
  * On phones it runs down or up the side with the finger, then hops on again.
  * It grows on the props in the three doors and goes to the one being pointed at.
+ * With reduced motion it only sits still on the heading being read.
  * Positions are page coordinates, so it scrolls together with the text.
  */
 const PERCHES = '.results-lead h2, .door-prop, .section-title, .stage h3'
@@ -27,7 +28,7 @@ const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
 
 if (sprite && drawing && hero && toggle) {
   const perches = [...document.querySelectorAll<HTMLElement>(PERCHES)]
-  let on = !calm.matches
+  let on = true
   try {
     if (localStorage.getItem(STORE) === 'off') on = false
   } catch {
@@ -192,7 +193,30 @@ if (sprite && drawing && hero && toggle) {
     draw()
   }
 
+  /** Reduced motion: fade out, then sit at the new place without moving there. */
+  const sit = (next: HTMLElement | undefined) => {
+    cancelAnimationFrame(frame)
+    clearTimeout(timer)
+    stopRunning()
+    busy = false
+    perch = next
+    edge = next ? undefined : edgeSpot()
+    sprite.classList.remove('is-asleep')
+    sprite.classList.add('is-home')
+    timer = window.setTimeout(() => {
+      if (!on || !out) return
+      const place = spot()
+      width = place.width
+      x = place.left + (place.right - place.left) * 0.6
+      y = place.y
+      facing = 1
+      draw()
+      sprite.classList.remove('is-home')
+    }, 180)
+  }
+
   const leap = (next: HTMLElement | undefined, spin = false) => {
+    if (calm.matches) return sit(next)
     stopRunning()
     sprite.classList.remove('is-asleep')
     clearTimeout(timer)
@@ -258,7 +282,7 @@ if (sprite && drawing && hero && toggle) {
     )
 
   function act() {
-    if (!on || !out || busy || document.hidden) return
+    if (!on || !out || busy || document.hidden || calm.matches) return
     actions += 1
     if (actions > ACTIONS_BEFORE_NAP) {
       sprite?.classList.add('is-asleep')
@@ -338,7 +362,7 @@ if (sprite && drawing && hero && toggle) {
       actions = 0
       const moved = window.scrollY - lastTop
       lastTop = window.scrollY
-      if (on && out && window.innerWidth < 768) {
+      if (on && out && !calm.matches && window.innerWidth < 768) {
         travelled = travelled * moved < 0 ? moved : travelled + moved
         if (Math.abs(travelled) > 36) {
           heading = Math.sign(travelled)
@@ -390,6 +414,9 @@ if (sprite && drawing && hero && toggle) {
     clearTimeout(timer)
     const others = visible().filter((el) => el !== perch)
     leap(others[Math.floor(Math.random() * others.length)] ?? perch, true)
+  })
+  calm.addEventListener('change', () => {
+    if (on && out) leap(visible()[0])
   })
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) follow()
